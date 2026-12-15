@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#704bbd">
+<title>مارال و نفیسه | استودیو خلاق</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--ink:#281d3d;--muted:#756b87;--purple:#7450c5;--pink:#bd79b5;--lav:#f3edff;--paper:#fffaff;--line:#e9e0f3;--shadow:0 22px 60px #4b28721c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Vazirmatn,sans-serif;color:var(--ink);background:var(--paper)}a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}.wrap{width:min(1160px,92%);margin:auto}.nav{position:sticky;top:0;z-index:10;background:#fffafae8;backdrop-filter:blur(16px);border-bottom:1px solid #eee5f5}.navin{height:74px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:11px;font-weight:900}.logo{width:42px;height:42px;border-radius:15px;background:linear-gradient(135deg,#6844bb,#c69be8);display:grid;place-items:center;color:white;font-size:20px}.links{display:flex;gap:22px;color:#615773;font-size:14px}.links a:hover{color:var(--purple)}.btn{border:0;border-radius:14px;padding:11px 18px;background:linear-gradient(120deg,#6d49bd,#a17cdd);color:white;font-weight:700;cursor:pointer;box-shadow:0 9px 22px #7652c933}.btn.ghost{background:white;color:var(--purple);border:1px solid var(--line);box-shadow:none}.hero{padding:72px 0 62px;background:radial-gradient(ellipse at 15% 10%,#f2d8f0 0,transparent 37%),radial-gradient(ellipse at 90% 35%,#e4d8ff 0,transparent 35%),linear-gradient(140deg,#fffaff,#f4efff)}.heroGrid{display:grid;grid-template-columns:1.08fr .92fr;gap:38px;align-items:center}.eyebrow{display:inline-block;padding:8px 14px;border-radius:99px;background:white;border:1px solid var(--line);color:var(--purple);font-size:13px;font-weight:700}.hero h1{font-size:clamp(36px,5vw,61px);line-height:1.35;margin:18px 0 14px}.grad{background:linear-gradient(90deg,#6d49bd,#bd75b7);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);line-height:2.1;font-size:16px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.visual{height:410px;position:relative}.visual img{width:82%;height:88%;object-fit:cover;border-radius:36px;position:absolute;left:2%;top:3%;box-shadow:var(--shadow)}.float{position:absolute;background:#fff;border:1px solid var(--line);border-radius:19px;padding:14px 18px;box-shadow:var(--shadow);font-weight:700}.float.one{right:0;top:13%}.float.two{left:0;bottom:0}.float small{display:block;color:var(--muted);font-weight:400;margin-top:3px}.section{padding:74px 0}.soft{background:linear-gradient(180deg,#faf6ff,#fffaff)}.head{text-align:center;margin:0 auto 34px;max-width:690px}.head span{color:var(--purple);font-size:13px;font-weight:800}.head h2{font-size:clamp(27px,3.5vw,38px);margin:8px 0}.head p{color:var(--muted);line-height:2;margin:0}.aboutGrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center}.aboutPic{height:370px;border-radius:30px;overflow:hidden;box-shadow:var(--shadow)}.aboutPic img{width:100%;height:100%;object-fit:cover}.aboutText{line-height:2.2;color:var(--muted)}.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}.stat{background:#fff;border:1px solid var(--line);padding:12px 17px;border-radius:16px}.stat b{display:block;color:var(--purple);font-size:20px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.service,.work,.person{background:#fff;border:1px solid var(--line);border-radius:23px;overflow:hidden;box-shadow:0 10px 35px #4c28720b}.service{padding:23px}.ico{width:48px;height:48px;border-radius:16px;background:var(--lav);display:grid;place-items:center;font-size:22px}.service h3{margin:15px 0 6px}.service p,.work p,.person p{color:var(--muted);line-height:1.9;font-size:14px}.filters{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-bottom:24px}.filter{border:1px solid var(--line);background:#fff;padding:9px 16px;border-radius:99px;cursor:pointer;color:#655a78}.filter.active{background:var(--purple);color:white;border-color:var(--purple)}.work{transition:.2s}.work:hover{transform:translateY(-4px);box-shadow:var(--shadow)}.work img{width:100%;height:190px;object-fit:cover;background:#eee}.work video,.work iframe{display:block;width:100%;max-height:340px;min-height:220px;border:0;background:#171322}.work video{object-fit:contain}.work .assetLinks{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px}.work .assetLinks a{color:var(--purple);font-weight:800;font-size:13px}.work .assetPreview{margin-top:12px;border-radius:14px;overflow:hidden;background:#171322}.workbody{padding:17px}.tag{display:inline-block;background:var(--lav);color:var(--purple);padding:4px 10px;border-radius:99px;font-size:12px}.workbody h3{margin:10px 0 4px}.workbody p{margin:5px 0 13px}.workbody a{color:var(--purple);font-weight:700;font-size:13px}.people{display:grid;grid-template-columns:1fr 1fr;gap:20px}.person{padding:25px;display:flex;gap:18px;align-items:center}.avatar{width:82px;height:82px;flex:none;border-radius:25px;background:linear-gradient(140deg,#d8c5ff,#f4cbe8);display:grid;place-items:center;font-size:30px}.person h3{margin:0}.contactGrid{display:grid;grid-template-columns:.85fr 1.15fr;gap:24px}.contactInfo,.contactForm{background:white;border:1px solid var(--line);border-radius:24px;padding:25px;box-shadow:0 10px 35px #4c28720b}.contactInfo p{color:var(--muted);line-height:2}.contactLine{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #f1ebf7}.contactLine:last-child{border:0}.contactIcon{width:40px;height:40px;border-radius:13px;background:var(--lav);display:grid;place-items:center}.field{margin-bottom:13px}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff;outline:none}.field input:focus,.field textarea:focus{border-color:var(--purple)}.field textarea{min-height:120px;resize:vertical}.adminPanel{display:none;background:#211833;color:#fff;padding:24px 0}.adminPanel.open{display:block}.adminPanel h2{margin-top:0}.adminGrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.adminCard{background:#302444;border:1px solid #514267;border-radius:18px;padding:18px}.adminCard input,.adminCard textarea,.adminCard select{background:#fff;color:#241b34}.adminCard .field label{color:#eee}.adminList{display:grid;gap:8px}.adminItem{background:#3b2d50;border-radius:12px;padding:10px;display:flex;justify-content:space-between;gap:10px;align-items:center}.adminItem button{padding:7px 10px;font-size:12px}.hint{font-size:12px;color:#cfc4e2;line-height:1.8}.notice{padding:12px 15px;border-radius:12px;background:#f3edff;color:#60439d;margin:12px 0;font-size:13px}.footer{padding:27px 0;background:#241b35;color:#e8def6;text-align:center;font-size:13px}.hide{display:none!important}.authGate{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:22px;background:linear-gradient(135deg,#241833ee,#5b3c86eF),url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1600&q=80') center/cover}.authBox{width:min(470px,100%);background:#fffaff;border:1px solid #ffffffaa;border-radius:28px;padding:30px;box-shadow:0 28px 90px #140b2680;text-align:center}.authLogo{width:62px;height:62px;margin:0 auto 14px;border-radius:21px;background:linear-gradient(135deg,#6844bb,#c69be8);display:grid;place-items:center;color:#fff;font-size:26px;font-weight:900}.authBox h1{font-size:25px;margin:8px 0}.authBox p{color:var(--muted);line-height:2;font-size:14px}.authActions{display:grid;gap:10px;margin-top:22px}.authActions .btn{width:100%;padding:14px}.authHint{font-size:12px!important;background:#f3edff;padding:11px;border-radius:13px;margin-top:16px}body.admin-mode .hero,body.admin-mode #about,body.admin-mode #services,body.admin-mode #works,body.admin-mode #team,body.admin-mode #contact{display:none!important}body.admin-mode .adminPanel{display:block!important}@media(max-width:560px){.authBox{padding:23px 18px}.authBox h1{font-size:22px}}
+@media(max-width:800px){.links{gap:12px;font-size:12px}.heroGrid,.aboutGrid,.contactGrid{grid-template-columns:1fr}.visual{height:330px}.visual img{width:85%}.cards{grid-template-columns:repeat(2,1fr)}.adminGrid{grid-template-columns:1fr}}
+@media(max-width:560px){.navin{height:auto;min-height:68px;flex-wrap:wrap;padding:10px 0}.links{order:3;width:100%;justify-content:space-between;padding:4px 0 7px}.navin>.btn{padding:9px 12px;font-size:12px}.hero{padding:45px 0}.visual{height:275px}.float{font-size:12px;padding:10px 12px}.section{padding:55px 0}.cards,.people{grid-template-columns:1fr}.person{padding:18px}.aboutPic{height:280px}.hero p{font-size:14px}.contactInfo,.contactForm{padding:18px}}
+
+:root[data-theme="rose"]{--purple:#b65c83;--pink:#d58ca8;--lav:#fff0f5;--paper:#fff9fb}
+:root[data-theme="blue"]{--purple:#426db4;--pink:#78a6d8;--lav:#edf4ff;--paper:#fbfdff}
+:root[data-theme="mint"]{--purple:#368b78;--pink:#79b9a8;--lav:#eaf8f3;--paper:#fbfffd}
+:root[data-theme="peach"]{--purple:#bd7654;--pink:#e5a17e;--lav:#fff1e8;--paper:#fffaf7}
+:root[data-theme="plum"]{--purple:#713d70;--pink:#ad78a8;--lav:#f5eaf5;--paper:#fffaff}
+:root[data-theme="sand"]{--purple:#927345;--pink:#c3a675;--lav:#f7f0e3;--paper:#fffdf8}
+:root[data-theme="night"]{--purple:#a78bfa;--pink:#d0a5d8;--lav:#302747;--paper:#211a2c;--ink:#f5efff;--muted:#c2b6d3;--line:#493c5c}
+:root[data-theme="lavender"]{--purple:#8066c8;--pink:#b69be8;--lav:#f0ebff;--paper:#fcfaff}
+:root[data-theme="mono"]{--purple:#555;--pink:#999;--lav:#f1f1f1;--paper:#fff;--ink:#222;--muted:#666;--line:#ddd}
+</style>
+</head>
+<body>
+
+</div>
+<header class="nav"><div class="wrap navin">
+<a class="brand" href="#"><span class="logo">م‌ن</span><span>مارال و نفیسه<small style="display:block;font-size:10px;color:#8a7e9c;font-weight:500">استودیو خلاق</small></span></a>
+<nav class="links"><a href="#about">درباره ما</a><a href="#services">خدمات</a><a href="#works">نمونه‌کارها</a><a href="#contact">ارتباط با ما</a></nav>
+<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn ghost hide" id="viewBtn">مشاهده سایت</button></div>
+</div></header>
+<section class="hero"><div class="wrap heroGrid">
+<div><span class="eyebrow">✦ خلاقیت، جزئیات و تجربه</span><h1>ایده‌ها را به <span class="grad">تجربه‌های زیبا</span> تبدیل می‌کنیم.</h1><p id="heroText">ما مارال و نفیسه هستیم؛ در اینجا مجموعه‌ای از پروژه‌ها، طراحی‌ها و تجربه‌های کاری‌مان را با شما به اشتراک می‌گذاریم.</p><div class="actions"><a class="btn" href="#works">دیدن نمونه‌کارها</a><a class="btn ghost" href="#contact">شروع همکاری</a></div></div>
+<div class="visual"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1100&q=85" alt="میز کار خلاقانه"><div class="float one">✧ طراحی با جزئیات<small>از ایده تا اجرا</small></div><div class="float two">دو نگاه، یک هدف<small>مارال و نفیسه</small></div></div>
+</div></section>
+<section class="section" id="about"><div class="wrap aboutGrid"><div class="aboutPic"><img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1000&q=85" alt="همکاری تیمی"></div><div><div class="head" style="text-align:right;margin:0 0 12px"><span>درباره ما</span><h2>با اشتیاق می‌سازیم، با دقت ارائه می‌کنیم.</h2></div><p class="aboutText" id="aboutText">این فضا روایت مسیر حرفه‌ای مارال صالحی و نفیسه آزادی است؛ مجموعه‌ای از کارها، مهارت‌ها و تجربه‌هایی که با عشق و توجه به جزئیات شکل گرفته‌اند. این متن از پنل مدیریت قابل ویرایش است.</p><div class="stats"><div class="stat"><b>۲</b><small>همراه خلاق</small></div><div class="stat"><b>∞</b><small>ایده‌های تازه</small></div></div></div></div></section>
+<section class="section soft" id="services"><div class="wrap"><div class="head"><span>توانمندی‌ها</span><h2>چه کارهایی انجام می‌دهیم؟</h2><p>خدمات و زمینه‌های کاری ما در یک نگاه</p></div><div class="cards">
+<div class="service"><div class="ico">✦</div><h3>طراحی وب‌سایت</h3><p>طراحی تجربه‌های دیجیتال زیبا، کاربردی و سازگار با موبایل.</p></div>
+<div class="service"><div class="ico">▧</div><h3>طراحی و اجرا</h3><p>تبدیل ایده‌ها به خروجی‌های دقیق و قابل ارائه.</p></div>
+<div class="service"><div class="ico">◈</div><h3>پروژه‌های خلاقانه</h3><p>ارائه نمونه‌کارها، دموها و تجربه‌های متنوع.</p></div>
+</div></div></section>
+<section class="section" id="works"><div class="wrap"><div class="head"><span>آرشیو کارها</span><h2>نمونه‌کارهای ما</h2><p>پروژه‌های منتشرشده را بر اساس نوع یا صاحب اثر مرور کنید.</p></div>
+<div class="filters"><button class="filter active" data-filter="all">همه</button><button class="filter" data-filter="Maral Salehi">مارال</button><button class="filter" data-filter="Nafiseh Azadi">نفیسه</button><button class="filter" data-filter="website">وب‌سایت</button><button class="filter" data-filter="project">پروژه / HTML</button><button class="filter" data-filter="demo">دمو</button><button class="filter" data-filter="certificate">گواهی</button></div>
+<div class="cards" id="worksGrid"><div class="notice">برای نمایش نمونه‌کارها، ابتدا وارد حساب گوگل شوید.</div></div>
+</div></section>
+<section class="section soft" id="team"><div class="wrap"><div class="head"><span>تیم ما</span><h2>دو مسیر، یک آرشیو مشترک</h2></div><div class="people">
+<div class="person"><div class="avatar">م</div><div><h3>مارال صالحی</h3><p>طراح و سازنده تجربه‌های دیجیتال</p></div></div>
+<div class="person"><div class="avatar">ن</div><div><h3>نفیسه آزادی</h3><p>طراح و همراه پروژه‌های خلاقانه</p></div></div>
+</div></div></section>
+<section class="section" id="contact"><div class="wrap"><div class="head"><span>در تماس باشیم</span><h2>ارتباط با ما</h2><p id="contactIntro">برای همکاری، پیشنهاد یا پرسش، خوشحال می‌شویم از شما بشنویم.</p></div>
+<div class="contactGrid"><div class="contactInfo"><h3>راه‌های ارتباطی</h3><p>از راه‌های زیر با ما در ارتباط باشید.</p>
+<div class="contactLine"><span class="contactIcon">✉</span><div><small>ایمیل</small><div id="contactEmail">ایمیل ثبت نشده</div></div></div>
+<div class="contactLine"><span class="contactIcon">☎</span><div><small>تلفن</small><div id="contactPhone">شماره ثبت نشده</div></div></div>
+<div class="contactLine"><span class="contactIcon">◎</span><div><small>اینستاگرام</small><div id="contactSocial">ثبت نشده</div></div></div>
+</div>
+<form class="contactForm" id="messageForm"><h3>برای ما پیام بفرستید</h3><div class="field"><label>نام شما</label><input id="senderName" required placeholder="نام و نام خانوادگی"></div><div class="field"><label>ایمیل یا راه تماس</label><input id="senderReply" required placeholder="راه ارتباطی شما"></div><div class="field"><label>پیام شما</label><textarea id="senderMessage" required placeholder="متن پیام..."></textarea></div><button class="btn" type="submit">ارسال پیام</button><p class="hint" style="color:#887d98">با زدن دکمه، برنامه ایمیل دستگاه شما برای ارسال پیام باز می‌شود.</p></form>
+</div></div></section>
+
+<footer class="footer"><div class="wrap">ساخته‌شده با عشق و خلاقیت · مارال صالحی و نفیسه آزادی</div></footer>
+<script>
+const SUPABASE_URL='https://bxmeqonddumiqaekufho.supabase.co';
+const SUPABASE_ANON_KEY='sb_publishable_j3do8wr-k_mJAJR5EO345g_mFvys6Uq';
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+let items=[], settings={};
+const $=id=>document.getElementById(id);
+const escapeHtml=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function safeLink(url){try{const u=new URL(url);return ['http:','https:'].includes(u.protocol)?u.href:'#'}catch{return '#'}}
+function fileExtension(url){try{return new URL(url).pathname.split('.').pop().toLowerCase()}catch{return ''}}
+function renderAssetPreview(url){
+ if(!url)return ''; const ext=fileExtension(url),safe=safeLink(url); if(safe==='#')return '';
+ if(['mp4','webm','ogg','mov','m4v'].includes(ext))return `<div class="assetPreview"><video controls preload="metadata" playsinline src="${safe}"></video></div>`;
+ if(ext==='pdf')return `<div class="assetPreview"><iframe loading="lazy" src="${safe}#view=FitH" title="پیش‌نمایش PDF"></iframe></div>`;
+ if(['mp3','wav','m4a','aac'].includes(ext))return `<div class="assetPreview"><div style="padding:16px;background:#fff"><audio controls style="width:100%" src="${safe}"></audio></div></div>`;
+ return '';
+}
+function renderItems(filter='all'){
+ let visible=items.filter(x=>x.status==='published');
+ if(filter!=='all')visible=visible.filter(x=>(x.designer_names||[]).includes(filter)||x.owner_name===filter||x.item_type===filter);
+ const fallback='https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=900&q=80';
+ $('worksGrid').innerHTML=visible.length?visible.map(x=>{
+ const cover=safeLink(x.cover_image_path)!=='#'?safeLink(x.cover_image_path):fallback;
+ const main=safeLink(x.url),demo=safeLink(x.demo_url),ext=fileExtension(x.url||'');
+ const names=Array.isArray(x.designer_names)&&x.designer_names.length?x.designer_names.map(n=>n==='Maral Salehi'?'مارال صالحی':n==='Nafiseh Azadi'?'نفیسه آزادی':n).join(' و '):(x.owner_name==='Maral Salehi'?'مارال صالحی':'نفیسه آزادی');
+ return `<article class="work"><img src="${cover}" onerror="this.src='${fallback}'" alt="تصویر ${escapeHtml(x.title)}"><div class="workbody"><span class="tag">${escapeHtml(names)} · ${escapeHtml(x.item_type)}</span><h3>${escapeHtml(x.title)}</h3><p>${escapeHtml(x.description||'')}</p>${x.demo_url?renderAssetPreview(x.demo_url):''}<div class="assetLinks">${x.url&&main!=='#'?`<a href="${main}" target="_blank" rel="noopener">${['html','htm'].includes(ext)?'اجرای فایل HTML ↗':'مشاهده اثر ↗'}</a>`:''}${x.demo_url&&demo!=='#'?`<a href="${demo}" target="_blank" rel="noopener">باز کردن / دریافت دمو ↗</a>`:''}</div></div></article>`;
+ }).join(''):'<div class="notice">هنوز نمونه‌کار منتشرشده‌ای وجود ندارد.</div>';
+}
+document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderItems(b.dataset.filter)}));
+async function loadPublic(){
+ const [{data,error},settingsResult]=await Promise.all([
+  db.from('portfolio_items').select('*').eq('status','published').order('sort_order',{ascending:true}).order('created_at',{ascending:false}),
+  db.from('site_settings').select('settings').eq('id',1).maybeSingle()
+ ]);
+ if(error){$('worksGrid').innerHTML='<div class="notice">بارگذاری نمونه‌کارها با خطا روبه‌رو شد.</div>';console.error(error);return}
+ items=data||[];renderItems();
+ settings=settingsResult.data?.settings||{};
+ if(settings.heroText)$('heroText').textContent=settings.heroText;
+ if(settings.aboutText)$('aboutText').textContent=settings.aboutText;
+ if(settings.contactIntro)$('contactIntro').textContent=settings.contactIntro;
+ $('contactEmail').textContent=settings.email||'ایمیل ثبت نشده';
+ $('contactPhone').textContent=settings.phone||'شماره ثبت نشده';
+ if(settings.social)$('contactSocial').innerHTML=`<a href="${safeLink(settings.social)}" target="_blank" rel="noopener">مشاهده صفحه اینستاگرام ↗</a>`;
+ if(settings.theme)document.documentElement.dataset.theme=settings.theme;
+ const heroImg=document.querySelector('.visual img'), aboutImg=document.querySelector('.aboutPic img');
+ if(heroImg&&settings.heroImage)heroImg.src=safeLink(settings.heroImage);
+ if(aboutImg&&settings.aboutImage)aboutImg.src=safeLink(settings.aboutImage);
+}
+$('messageForm').addEventListener('submit',e=>{e.preventDefault();const to=settings.email;if(!to)return alert('هنوز ایمیل تماس ثبت نشده است.');const subject=encodeURIComponent('پیام از سایت - '+$('senderName').value);const body=encodeURIComponent('نام: '+$('senderName').value+'\nراه تماس: '+$('senderReply').value+'\n\nپیام:\n'+$('senderMessage').value);location.href=`mailto:${encodeURIComponent(to)}?subject=${subject}&body=${body}`});
+loadPublic();
+</script>
+</body></html>
