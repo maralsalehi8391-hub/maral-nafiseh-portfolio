@@ -23,35 +23,173 @@
 :root[data-theme="lavender"]{--purple:#8066c8;--pink:#b69be8;--lav:#f0ebff;--paper:#fcfaff}
 :root[data-theme="mono"]{--purple:#555;--pink:#999;--lav:#f1f1f1;--paper:#fff;--ink:#222;--muted:#666;--line:#ddd}
 
-/* هماهنگ‌سازی اجزای ثابت با تم انتخاب‌شده */
-.btn:not(.ghost) {
-  background: linear-gradient(120deg, var(--purple), var(--pink)) !important;
+
+/* ===== سیستم یکپارچه رنگ تمام بخش‌های سایت ===== */
+
+:root {
+  --surface: #ffffff;
+  --surface-soft: var(--paper);
+  --surface-hover: var(--lav);
+  --nav-surface: var(--paper);
+  --hero-start: var(--paper);
+  --hero-end: var(--lav);
+  --footer-surface: var(--ink);
+  --accent-shadow: color-mix(in srgb, var(--purple) 20%, transparent);
 }
 
-.logo {
+:root[data-theme="night"] {
+  --surface: #302747;
+  --surface-soft: #282038;
+  --surface-hover: #3b3052;
+  --nav-surface: #211a2c;
+  --hero-start: #211a2c;
+  --hero-end: #302747;
+  --footer-surface: #17121f;
+}
+
+body {
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+}
+
+.nav {
+  background: var(--nav-surface) !important;
+  border-color: var(--line) !important;
+}
+
+.links {
+  color: var(--muted) !important;
+}
+
+.links a:hover,
+.work .assetLinks a,
+.workbody a,
+.workbody a:hover {
+  color: var(--purple) !important;
+}
+
+.logo,
+.authLogo {
   background: linear-gradient(135deg, var(--purple), var(--pink)) !important;
+}
+
+.btn:not(.ghost),
+.filter.active {
+  background: linear-gradient(120deg, var(--purple), var(--pink)) !important;
+  border-color: var(--purple) !important;
+  color: #fff !important;
+  box-shadow: 0 9px 22px var(--accent-shadow) !important;
+}
+
+.btn.ghost {
+  background: var(--surface) !important;
+  color: var(--purple) !important;
+  border-color: var(--line) !important;
+}
+
+.hero {
+  background:
+    radial-gradient(ellipse at 15% 10%, var(--lav), transparent 45%),
+    radial-gradient(ellipse at 90% 35%, var(--lav), transparent 45%),
+    linear-gradient(140deg, var(--hero-start), var(--hero-end)) !important;
 }
 
 .grad {
   background: linear-gradient(90deg, var(--purple), var(--pink)) !important;
   -webkit-background-clip: text !important;
   background-clip: text !important;
+  color: transparent !important;
 }
 
-.hero {
-  background:
-    radial-gradient(ellipse at 15% 10%, var(--lav), transparent 45%),
-    linear-gradient(140deg, var(--paper), var(--lav)) !important;
+.eyebrow,
+.filter,
+.float,
+.stat,
+.service,
+.work,
+.person,
+.contactInfo,
+.contactForm {
+  background-color: var(--surface) !important;
+  border-color: var(--line) !important;
+  color: var(--ink) !important;
 }
 
-.filter.active {
-  background: var(--purple) !important;
-  border-color: var(--purple) !important;
+.eyebrow,
+.head span,
+.stat b {
+  color: var(--purple) !important;
+}
+
+.soft {
+  background: linear-gradient(180deg, var(--lav), var(--paper)) !important;
+}
+
+.ico,
+.tag,
+.contactIcon {
+  background: var(--lav) !important;
+  color: var(--purple) !important;
 }
 
 .avatar {
   background: linear-gradient(140deg, var(--lav), var(--pink)) !important;
 }
+
+.hero p,
+.service p,
+.work p,
+.person p,
+.aboutText,
+.contactInfo p,
+.float small {
+  color: var(--muted) !important;
+}
+
+.filter {
+  color: var(--muted) !important;
+}
+
+.filter.active {
+  color: #fff !important;
+}
+
+.field input,
+.field textarea,
+.field select,
+.adminCard input,
+.adminCard textarea,
+.adminCard select {
+  background: var(--surface) !important;
+  color: var(--ink) !important;
+  border-color: var(--line) !important;
+}
+
+.field input:focus,
+.field textarea:focus {
+  border-color: var(--purple) !important;
+}
+
+.contactLine {
+  border-color: var(--line) !important;
+}
+
+.footer {
+  background: var(--footer-surface) !important;
+}
+
+.notice {
+  background: var(--lav) !important;
+  color: var(--purple) !important;
+}
+
+::selection {
+  background: var(--pink);
+  color: #fff;
+}
+
+/* پایان سیستم یکپارچه رنگ */
+
 
 </style>
 </head>
