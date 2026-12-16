@@ -578,10 +578,10 @@ loadPublic();
     );
   }
 
-  selector.addEventListener('change', function () {
+selector.addEventListener('change', function () {
     setLanguage(this.value);
-  });
-
+    location.reload();
+});
   setLanguage(initialLanguage);
 })();
 </script>
