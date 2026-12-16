@@ -22,6 +22,37 @@
 :root[data-theme="night"]{--purple:#a78bfa;--pink:#d0a5d8;--lav:#302747;--paper:#211a2c;--ink:#f5efff;--muted:#c2b6d3;--line:#493c5c}
 :root[data-theme="lavender"]{--purple:#8066c8;--pink:#b69be8;--lav:#f0ebff;--paper:#fcfaff}
 :root[data-theme="mono"]{--purple:#555;--pink:#999;--lav:#f1f1f1;--paper:#fff;--ink:#222;--muted:#666;--line:#ddd}
+
+/* هماهنگ‌سازی اجزای ثابت با تم انتخاب‌شده */
+.btn:not(.ghost) {
+  background: linear-gradient(120deg, var(--purple), var(--pink)) !important;
+}
+
+.logo {
+  background: linear-gradient(135deg, var(--purple), var(--pink)) !important;
+}
+
+.grad {
+  background: linear-gradient(90deg, var(--purple), var(--pink)) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+}
+
+.hero {
+  background:
+    radial-gradient(ellipse at 15% 10%, var(--lav), transparent 45%),
+    linear-gradient(140deg, var(--paper), var(--lav)) !important;
+}
+
+.filter.active {
+  background: var(--purple) !important;
+  border-color: var(--purple) !important;
+}
+
+.avatar {
+  background: linear-gradient(140deg, var(--lav), var(--pink)) !important;
+}
+
 </style>
 </head>
 <body>
