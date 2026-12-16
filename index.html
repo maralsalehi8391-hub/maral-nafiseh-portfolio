@@ -906,7 +906,7 @@ de: {
   'گواهی': 'Zertifikat',
   'مشاهده اثر ↗': 'Projekt ansehen ↗',
   'باز کردن / دریافت دمو ↗': 'Demo öffnen ↗'
-}
+},
 
 
 es: {
@@ -1965,11 +1965,16 @@ pl: {
 
 };
 
+
 function applySiteLanguage(lang) {
+  // ذخیره زبان انتخاب‌شده قبل از هر کاری
+  localStorage.setItem("siteLanguage", lang);
+
   const rtl = ["fa", "ar", "ur"].includes(lang);
   document.documentElement.lang = lang;
   document.documentElement.dir = rtl ? "rtl" : "ltr";
 
+  // بازگشت به نسخه اصلی فارسی سایت
   if (lang === "fa") {
     location.reload();
     return;
@@ -1984,10 +1989,13 @@ function applySiteLanguage(lang) {
   );
 
   const nodes = [];
-  while (walker.nextNode()) nodes.push(walker.currentNode);
+  while (walker.nextNode()) {
+    nodes.push(walker.currentNode);
+  }
 
   nodes.forEach(node => {
     const original = node.textContent.trim();
+
     if (dictionary[original]) {
       node.textContent = node.textContent.replace(
         original,
@@ -1995,24 +2003,24 @@ function applySiteLanguage(lang) {
       );
     }
   });
-
-  localStorage.setItem("siteLanguage", lang);
 }
 
 document.addEventListener("DOMContentLoaded", () => {
   const selector = document.getElementById("languageSwitcher");
   if (!selector) return;
 
+  const saved = localStorage.getItem("siteLanguage") || "fa";
+  selector.value = saved;
+
+  if (saved !== "fa") {
+    applySiteLanguage(saved);
+  }
+
   selector.addEventListener("change", () => {
     applySiteLanguage(selector.value);
   });
-
-  const saved = localStorage.getItem("siteLanguage");
-  if (saved && saved !== "fa") {
-    selector.value = saved;
-    applySiteLanguage(saved);
-  }
 });
+
 </script>
 
 <script>
