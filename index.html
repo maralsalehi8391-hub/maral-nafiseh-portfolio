@@ -13,15 +13,214 @@
 @media(max-width:800px){.links{gap:12px;font-size:12px}.heroGrid,.aboutGrid,.contactGrid{grid-template-columns:1fr}.visual{height:330px}.visual img{width:85%}.cards{grid-template-columns:repeat(2,1fr)}.adminGrid{grid-template-columns:1fr}}
 @media(max-width:560px){.navin{height:auto;min-height:68px;flex-wrap:wrap;padding:10px 0}.links{order:3;width:100%;justify-content:space-between;padding:4px 0 7px}.navin>.btn{padding:9px 12px;font-size:12px}.hero{padding:45px 0}.visual{height:275px}.float{font-size:12px;padding:10px 12px}.section{padding:55px 0}.cards,.people{grid-template-columns:1fr}.person{padding:18px}.aboutPic{height:280px}.hero p{font-size:14px}.contactInfo,.contactForm{padding:18px}}
 
-:root[data-theme="rose"]{--purple:#b65c83;--pink:#d58ca8;--lav:#fff0f5;--paper:#fff9fb}
-:root[data-theme="blue"]{--purple:#426db4;--pink:#78a6d8;--lav:#edf4ff;--paper:#fbfdff}
-:root[data-theme="mint"]{--purple:#368b78;--pink:#79b9a8;--lav:#eaf8f3;--paper:#fbfffd}
-:root[data-theme="peach"]{--purple:#bd7654;--pink:#e5a17e;--lav:#fff1e8;--paper:#fffaf7}
-:root[data-theme="plum"]{--purple:#713d70;--pink:#ad78a8;--lav:#f5eaf5;--paper:#fffaff}
-:root[data-theme="sand"]{--purple:#927345;--pink:#c3a675;--lav:#f7f0e3;--paper:#fffdf8}
-:root[data-theme="night"]{--purple:#a78bfa;--pink:#d0a5d8;--lav:#302747;--paper:#211a2c;--ink:#f5efff;--muted:#c2b6d3;--line:#493c5c}
-:root[data-theme="lavender"]{--purple:#8066c8;--pink:#b69be8;--lav:#f0ebff;--paper:#fcfaff}
-:root[data-theme="mono"]{--purple:#555;--pink:#999;--lav:#f1f1f1;--paper:#fff;--ink:#222;--muted:#666;--line:#ddd}
+
+/* ===== 20 COLOR THEMES ===== */
+
+/* 1. صورتی باربی */
+:root[data-theme="rose"] {
+  --ink:#71123D; --muted:#A33E68; --purple:#E60073; --pink:#FF65B3;
+  --lav:#FFD1E8; --paper:#FFF0F7; --line:#F5A8CD; --surface:#FFFFFF;
+}
+
+/* 2. رزگلد */
+:root[data-theme="rosegold"] {
+  --ink:#603C3B; --muted:#956A65; --purple:#B76E79; --pink:#E6A6A1;
+  --lav:#F3D5CE; --paper:#FFF3EF; --line:#E4B7AE; --surface:#FFFFFF;
+}
+
+/* 3. یاقوتی */
+:root[data-theme="ruby"] {
+  --ink:#650D1B; --muted:#963747; --purple:#B51232; --pink:#F04B65;
+  --lav:#F6B6C1; --paper:#FFF0F2; --line:#E99AA7; --surface:#FFFFFF;
+}
+
+/* 4. مرجانی */
+:root[data-theme="coral"] {
+  --ink:#773020; --muted:#A85A43; --purple:#E65336; --pink:#FF9475;
+  --lav:#FFD0C2; --paper:#FFF1EC; --line:#F5B09D; --surface:#FFFFFF;
+}
+
+/* 5. هلویی */
+:root[data-theme="peach"] {
+  --ink:#75401E; --muted:#A76A40; --purple:#E87936; --pink:#FFB36B;
+  --lav:#FFE0BF; --paper:#FFF5E9; --line:#F1C49B; --surface:#FFFFFF;
+}
+
+/* 6. آفتابی */
+:root[data-theme="sunshine"] {
+  --ink:#624600; --muted:#92701D; --purple:#D69B00; --pink:#FFD447;
+  --lav:#FFE99A; --paper:#FFF9DE; --line:#EBD27A; --surface:#FFFFFF;
+}
+
+/* 7. طلایی لوکس */
+:root[data-theme="sand"] {
+  --ink:#49330D; --muted:#80632D; --purple:#A87912; --pink:#D9AD42;
+  --lav:#F0DDAA; --paper:#FBF4E4; --line:#D9C18A; --surface:#FFFCF5;
+}
+
+/* 8. زمردی */
+:root[data-theme="emerald"] {
+  --ink:#064C37; --muted:#327A61; --purple:#00845B; --pink:#39C99A;
+  --lav:#A9EBD2; --paper:#E9FFF5; --line:#91D8BB; --surface:#FFFFFF;
+}
+
+/* 9. جنگلی */
+:root[data-theme="forest"] {
+  --ink:#183D2B; --muted:#55745E; --purple:#245C37; --pink:#78A94D;
+  --lav:#C5DDB4; --paper:#EFF5E9; --line:#B5C9A8; --surface:#FFFFFF;
+}
+
+/* 10. نعنایی */
+:root[data-theme="mint"] {
+  --ink:#07534B; --muted:#43847B; --purple:#008F83; --pink:#42D5BD;
+  --lav:#B2F1E5; --paper:#E8FFFA; --line:#8AD9CC; --surface:#FFFFFF;
+}
+
+/* 11. فیروزه‌ای */
+:root[data-theme="turquoise"] {
+  --ink:#064B55; --muted:#367B85; --purple:#008C9B; --pink:#35C9D0;
+  --lav:#A9EDF0; --paper:#E9FCFD; --line:#8BD5DA; --surface:#FFFFFF;
+}
+
+/* 12. اقیانوسی */
+:root[data-theme="blue"] {
+  --ink:#102E59; --muted:#496B99; --purple:#0755B8; --pink:#36A2F5;
+  --lav:#B6D9FF; --paper:#EAF3FF; --line:#A4C7F0; --surface:#FFFFFF;
+}
+
+/* 13. آبی سلطنتی */
+:root[data-theme="royal"] {
+  --ink:#17205F; --muted:#5964A8; --purple:#3438C9; --pink:#777BFF;
+  --lav:#C7C8FF; --paper:#F0F0FF; --line:#B4B5F1; --surface:#FFFFFF;
+}
+
+/* 14. نیمه‌شب */
+:root[data-theme="night"] {
+  --ink:#F4EDFF; --muted:#C0B1D7; --purple:#7650B8; --pink:#C18BFF;
+  --lav:#382A50; --paper:#171225; --line:#51416B; --surface:#251D36;
+}
+
+/* 15. بنفش سلطنتی */
+:root[data-theme="plum"] {
+  --ink:#42145F; --muted:#79519A; --purple:#7625B5; --pink:#C05CFA;
+  --lav:#E2B8FF; --paper:#F8EDFF; --line:#D1A5E8; --surface:#FFFFFF;
+}
+
+/* 16. یاسی */
+:root[data-theme="lavender"] {
+  --ink:#51336F; --muted:#876AA5; --purple:#9560D1; --pink:#D09BFA;
+  --lav:#EBD7FF; --paper:#F8F1FF; --line:#D6BCEB; --surface:#FFFFFF;
+}
+
+/* 17. نئونی */
+:root[data-theme="neon"] {
+  --ink:#EAF8FF; --muted:#A6C8D9; --purple:#A900FF; --pink:#00E5FF;
+  --lav:#30204D; --paper:#100D20; --line:#64428B; --surface:#201633;
+}
+
+/* 18. شکلاتی */
+:root[data-theme="chocolate"] {
+  --ink:#39251C; --muted:#816453; --purple:#70452D; --pink:#C18A5B;
+  --lav:#E7C7A7; --paper:#F8EDE2; --line:#D4B49A; --surface:#FFF9F3;
+}
+
+/* 19. نقره‌ای */
+:root[data-theme="silver"] {
+  --ink:#242B38; --muted:#667080; --purple:#4B5D78; --pink:#A5B5CA;
+  --lav:#D8E0EA; --paper:#E9EDF3; --line:#B9C4D2; --surface:#FFFFFF;
+}
+
+/* 20. سیاه و سفید */
+:root[data-theme="mono"] {
+  --ink:#111111; --muted:#555555; --purple:#171717; --pink:#777777;
+  --lav:#D9D9D9; --paper:#F2F2F2; --line:#BBBBBB; --surface:#FFFFFF;
+}
+
+/* ===== APPLY THE SELECTED THEME TO THE WHOLE SITE ===== */
+
+body {
+  background:var(--paper)!important;
+  color:var(--ink)!important;
+}
+
+.nav {
+  background:var(--surface)!important;
+  border-color:var(--line)!important;
+}
+
+.logo {
+  background:linear-gradient(135deg,var(--purple),var(--pink))!important;
+}
+
+.btn:not(.ghost), .filter.active {
+  background:linear-gradient(120deg,var(--purple),var(--pink))!important;
+  color:#fff!important;
+  border-color:var(--purple)!important;
+}
+
+.btn.ghost, .filter {
+  background:var(--surface)!important;
+  color:var(--purple)!important;
+  border-color:var(--line)!important;
+}
+
+.hero {
+  background:
+    radial-gradient(circle at 85% 15%,var(--lav),transparent 45%),
+    linear-gradient(135deg,var(--paper),var(--lav))!important;
+}
+
+.grad {
+  background:linear-gradient(120deg,var(--purple),var(--pink))!important;
+  -webkit-background-clip:text!important;
+  background-clip:text!important;
+  color:transparent!important;
+}
+
+.soft {
+  background:var(--lav)!important;
+}
+
+.service,.work,.person,.contactInfo,.contactForm,.stat,.float,.eyebrow {
+  background:var(--surface)!important;
+  color:var(--ink)!important;
+  border-color:var(--line)!important;
+}
+
+.ico,.tag,.contactIcon {
+  background:var(--lav)!important;
+  color:var(--purple)!important;
+}
+
+.avatar {
+  background:linear-gradient(135deg,var(--purple),var(--pink))!important;
+}
+
+.field input,.field textarea,.field select,
+input,textarea,select {
+  background:var(--surface)!important;
+  color:var(--ink)!important;
+  border-color:var(--line)!important;
+}
+
+.footer {
+  background:var(--purple)!important;
+  color:#fff!important;
+  border-color:var(--line)!important;
+}
+
+.footer a {
+  color:#fff!important;
+}
+
+h1,h2,h3,h4 {
+  color:var(--ink);
+}
+
+::selection {
+  background:var(--pink);
+  color:#fff;
+}
 
 
 /* ===== سیستم یکپارچه رنگ تمام بخش‌های سایت ===== */
