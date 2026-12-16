@@ -88,25 +88,52 @@ function renderItems(filter='all'){
  }).join(''):'<div class="notice">هنوز نمونه‌کار منتشرشده‌ای وجود ندارد.</div>';
 }
 document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderItems(b.dataset.filter)}));
+
 async function loadPublic(){
- const [{data,error},settingsResult]=await Promise.all([
+ const [itemsResult,settingsResult]=await Promise.all([
   db.from('portfolio_items').select('*').eq('status','published').order('sort_order',{ascending:true}).order('created_at',{ascending:false}),
   db.from('site_settings').select('settings').eq('id',1).maybeSingle()
  ]);
- if(error){$('worksGrid').innerHTML='<div class="notice">بارگذاری نمونه‌کارها با خطا روبه‌رو شد.</div>';console.error(error);return}
- items=data||[];renderItems();
- settings=settingsResult.data?.settings||{};
- if(settings.heroText)$('heroText').textContent=settings.heroText;
- if(settings.aboutText)$('aboutText').textContent=settings.aboutText;
- if(settings.contactIntro)$('contactIntro').textContent=settings.contactIntro;
- $('contactEmail').textContent=settings.email||'ایمیل ثبت نشده';
- $('contactPhone').textContent=settings.phone||'شماره ثبت نشده';
- if(settings.social)$('contactSocial').innerHTML=`<a href="${safeLink(settings.social)}" target="_blank" rel="noopener">مشاهده صفحه اینستاگرام ↗</a>`;
- if(settings.theme)document.documentElement.dataset.theme=settings.theme;
- const heroImg=document.querySelector('.visual img'), aboutImg=document.querySelector('.aboutPic img');
- if(heroImg&&settings.heroImage)heroImg.src=safeLink(settings.heroImage);
- if(aboutImg&&settings.aboutImage)aboutImg.src=safeLink(settings.aboutImage);
+
+ // اعمال تنظیمات و تم، مستقل از نمونه‌کارها
+ if(settingsResult.error){
+  console.error('خطا در دریافت تنظیمات:',settingsResult.error);
+ }else{
+  settings=settingsResult.data?.settings||{};
+
+  if(settings.theme){
+   document.documentElement.dataset.theme=settings.theme;
+  }
+
+  if(settings.heroText)$('heroText').textContent=settings.heroText;
+  if(settings.aboutText)$('aboutText').textContent=settings.aboutText;
+  if(settings.contactIntro)$('contactIntro').textContent=settings.contactIntro;
+
+  $('contactEmail').textContent=settings.email||'ایمیل ثبت نشده';
+  $('contactPhone').textContent=settings.phone||'شماره ثبت نشده';
+
+  if(settings.social){
+   $('contactSocial').innerHTML=`<a href="${safeLink(settings.social)}" target="_blank" rel="noopener">مشاهده صفحه اینستاگرام ↗</a>`;
+  }
+
+  const heroImg=document.querySelector('.visual img');
+  const aboutImg=document.querySelector('.aboutPic img');
+
+  if(heroImg&&settings.heroImage)heroImg.src=safeLink(settings.heroImage);
+  if(aboutImg&&settings.aboutImage)aboutImg.src=safeLink(settings.aboutImage);
+ }
+
+ // بارگذاری نمونه‌کارها
+ if(itemsResult.error){
+  $('worksGrid').innerHTML='<div class="notice">بارگذاری نمونه‌کارها با خطا روبه‌رو شد.</div>';
+  console.error(itemsResult.error);
+  return;
+ }
+
+ items=itemsResult.data||[];
+ renderItems();
 }
+
 $('messageForm').addEventListener('submit',e=>{e.preventDefault();const to=settings.email;if(!to)return alert('هنوز ایمیل تماس ثبت نشده است.');const subject=encodeURIComponent('پیام از سایت - '+$('senderName').value);const body=encodeURIComponent('نام: '+$('senderName').value+'\nراه تماس: '+$('senderReply').value+'\n\nپیام:\n'+$('senderMessage').value);location.href=`mailto:${encodeURIComponent(to)}?subject=${subject}&body=${body}`});
 loadPublic();
 </script>
