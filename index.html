@@ -2015,5 +2015,148 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 </script>
 
+<script>
+(function () {
+  const heroTexts = {
+    fa: {
+      eyebrow: "✦ خلاقیت، جزئیات و تجربه",
+      title: "ایده‌ها را به تجربه‌های زیبا تبدیل می‌کنیم.",
+      description: "ما مارال و نفیسه هستیم؛ در اینجا مجموعه‌ای از پروژه‌ها، طراحی‌ها و تجربه‌های کاری‌مان را با شما به اشتراک می‌گذاریم."
+    },
+    en: {
+      eyebrow: "✦ Creativity, Details & Experience",
+      title: "We Turn Ideas into Beautiful Experiences.",
+      description: "We are Maral and Nafiseh. Here, we share a collection of our projects, designs, and professional experiences."
+    },
+    ar: {
+      eyebrow: "✦ الإبداع والتفاصيل والخبرة",
+      title: "نحوّل الأفكار إلى تجارب جميلة.",
+      description: "نحن مارال ونافيسه؛ نشارككم هنا مجموعة من مشاريعنا وتصاميمنا وخبراتنا المهنية."
+    },
+    tr: {
+      eyebrow: "✦ Yaratıcılık, Detaylar ve Deneyim",
+      title: "Fikirleri Güzel Deneyimlere Dönüştürüyoruz.",
+      description: "Biz Maral ve Nafiseh. Burada projelerimizi, tasarımlarımızı ve profesyonel deneyimlerimizi sizlerle paylaşıyoruz."
+    },
+    az: {
+      eyebrow: "✦ Yaradıcılıq, Detallar və Təcrübə",
+      title: "İdeyaları Gözəl Təcrübələrə Çeviririk.",
+      description: "Biz Maral və Nafisehik. Burada layihələrimizi, dizaynlarımızı və peşəkar təcrübələrimizi sizinlə paylaşırıq."
+    },
+    ru: {
+      eyebrow: "✦ Творчество, детали и опыт",
+      title: "Мы превращаем идеи в прекрасные впечатления.",
+      description: "Мы — Марал и Нафисе. Здесь мы делимся нашими проектами, дизайнами и профессиональным опытом."
+    },
+    fr: {
+      eyebrow: "✦ Créativité, détails et expérience",
+      title: "Nous transformons les idées en belles expériences.",
+      description: "Nous sommes Maral et Nafiseh. Ici, nous partageons une sélection de nos projets, créations et expériences professionnelles."
+    },
+    de: {
+      eyebrow: "✦ Kreativität, Details und Erfahrung",
+      title: "Wir verwandeln Ideen in schöne Erlebnisse.",
+      description: "Wir sind Maral und Nafiseh. Hier teilen wir eine Auswahl unserer Projekte, Designs und beruflichen Erfahrungen."
+    },
+    es: {
+      eyebrow: "✦ Creatividad, detalles y experiencia",
+      title: "Convertimos Ideas en Experiencias Hermosas.",
+      description: "Somos Maral y Nafiseh. Aquí compartimos una selección de nuestros proyectos, diseños y experiencias profesionales."
+    },
+    it: {
+      eyebrow: "✦ Creatività, dettagli ed esperienza",
+      title: "Trasformiamo le Idee in Esperienze Straordinarie.",
+      description: "Siamo Maral e Nafiseh. Qui condividiamo una raccolta dei nostri progetti, design ed esperienze professionali."
+    },
+    pt: {
+      eyebrow: "✦ Criatividade, detalhes e experiência",
+      title: "Transformamos Ideias em Experiências Incríveis.",
+      description: "Somos Maral e Nafiseh. Aqui partilhamos uma coleção dos nossos projetos, designs e experiências profissionais."
+    },
+    nl: {
+      eyebrow: "✦ Creativiteit, details en ervaring",
+      title: "Wij Veranderen Ideeën in Mooie Ervaringen.",
+      description: "Wij zijn Maral en Nafiseh. Hier delen we onze projecten, ontwerpen en professionele ervaringen."
+    },
+    zh: {
+      eyebrow: "✦ 创意、细节与经验",
+      title: "将创意转化为美好的体验。",
+      description: "我们是 Maral 和 Nafiseh。在这里，我们与您分享我们的项目、设计作品和专业经验。"
+    },
+    ja: {
+      eyebrow: "✦ 創造性、細部へのこだわり、経験",
+      title: "アイデアを美しい体験へと変えていきます。",
+      description: "私たちは Maral と Nafiseh です。ここでは、私たちのプロジェクト、デザイン、そして仕事を通じて培った経験をご紹介します。"
+    },
+    ko: {
+      eyebrow: "✦ 창의성, 디테일 그리고 경험",
+      title: "아이디어를 아름다운 경험으로 바꿉니다.",
+      description: "저희는 Maral과 Nafiseh입니다. 이곳에서 저희의 프로젝트와 디자인, 전문적인 경험을 공유합니다."
+    },
+    hi: {
+      eyebrow: "✦ रचनात्मकता, बारीकियाँ और अनुभव",
+      title: "हम विचारों को खूबसूरत अनुभवों में बदलते हैं।",
+      description: "हम माराल और नफ़ीसेह हैं। यहाँ हम अपने प्रोजेक्ट्स, डिज़ाइनों और पेशेवर अनुभवों को आपके साथ साझा करते हैं।"
+    },
+    ur: {
+      eyebrow: "✦ تخلیقی صلاحیت، تفصیلات اور تجربہ",
+      title: "ہم خیالات کو خوبصورت تجربات میں بدلتے ہیں۔",
+      description: "ہم مارال اور نفیسہ ہیں۔ یہاں ہم اپنے منصوبوں، ڈیزائنز اور پیشہ ورانہ تجربات کا مجموعہ آپ کے ساتھ شیئر کرتے ہیں۔"
+    },
+    id: {
+      eyebrow: "✦ Kreativitas, Detail, dan Pengalaman",
+      title: "Kami Mengubah Ide Menjadi Pengalaman yang Indah.",
+      description: "Kami adalah Maral dan Nafiseh. Di sini, kami berbagi proyek, desain, dan pengalaman profesional kami."
+    },
+    bn: {
+      eyebrow: "✦ সৃজনশীলতা, সূক্ষ্মতা ও অভিজ্ঞতা",
+      title: "আমরা ধারণাকে সুন্দর অভিজ্ঞতায় রূপান্তর করি।",
+      description: "আমরা মারাল এবং নাফিসেহ। এখানে আমরা আমাদের প্রকল্প, ডিজাইন এবং পেশাগত অভিজ্ঞতা আপনাদের সঙ্গে শেয়ার করি।"
+    },
+    pl: {
+      eyebrow: "✦ Kreatywność, detale i doświadczenie",
+      title: "Zamieniamy Pomysły w Piękne Doświadczenia.",
+      description: "Jesteśmy Maral i Nafiseh. Tutaj dzielimy się naszymi projektami, projektami graficznymi i doświadczeniem zawodowym."
+    }
+  };
+
+  function applyHeroTranslation() {
+    const selector = document.getElementById("languageSwitcher");
+    const lang = selector?.value || localStorage.getItem("siteLanguage") || "fa";
+    const t = heroTexts[lang];
+
+    if (!t) return;
+
+    const eyebrow = document.querySelector(".hero .eyebrow");
+    const title = document.querySelector(".hero h1");
+    const description = document.getElementById("heroText");
+
+    if (eyebrow) eyebrow.textContent = t.eyebrow;
+
+    if (title) {
+      title.innerHTML = '<span class="grad">' + t.title + '</span>';
+    }
+
+    if (description) description.textContent = t.description;
+
+    document.documentElement.lang = lang;
+    document.documentElement.dir =
+      ["fa", "ar", "ur"].includes(lang) ? "rtl" : "ltr";
+  }
+
+  const selector = document.getElementById("languageSwitcher");
+
+  if (selector) {
+    selector.addEventListener("change", function () {
+      setTimeout(applyHeroTranslation, 100);
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    setTimeout(applyHeroTranslation, 150);
+  });
+})();
+</script>
+
 </body>
 </html>
