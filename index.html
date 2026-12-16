@@ -542,49 +542,946 @@ loadPublic();
   <option value="pl">Polski</option>
 </select>
 
+
 <script>
 (function () {
   const selector = document.getElementById('languageSwitcher');
-  const rtlLanguages = ['fa', 'ar', 'ur'];
 
-  const savedLanguage = localStorage.getItem('siteLanguage');
-  const browserLanguage =
-    (navigator.language || 'fa').split('-')[0];
+  const languages = {
+    fa: { dir: 'rtl' },
+    en: { dir: 'ltr' },
+    ar: { dir: 'rtl' },
+    tr: { dir: 'ltr' },
+    az: { dir: 'ltr' },
+    ru: { dir: 'ltr' },
+    fr: { dir: 'ltr' },
+    de: { dir: 'ltr' },
+    es: { dir: 'ltr' },
+    it: { dir: 'ltr' },
+    pt: { dir: 'ltr' },
+    nl: { dir: 'ltr' },
+    zh: { dir: 'ltr' },
+    ja: { dir: 'ltr' },
+    ko: { dir: 'ltr' },
+    hi: { dir: 'ltr' },
+    ur: { dir: 'rtl' },
+    id: { dir: 'ltr' },
+    bn: { dir: 'ltr' },
+    pl: { dir: 'ltr' }
+  };
+const translations = {
+  en: {
+  'م‌نمارال و نفیسهاستودیو خلاق': 'Maral & Nafiseh Creative Studio',
+  'درباره ما': 'About Us',
+  'خدمات': 'Services',
+  'نمونه‌کارها': 'Portfolio',
+  'ارتباط با ما': 'Contact Us',
 
-  const supported = Array.from(selector.options)
-    .map(option => option.value);
+  '✦ خلاقیت، جزئیات و تجربه': '✦ Creativity, Detail & Experience',
+  'ایده‌ها را به تجربه‌های زیبا تبدیل می‌کنیم.': 'We turn ideas into beautiful experiences.',
+  'ما مارال و نفیسه هستیم؛ در اینجا مجموعه‌ای از پروژه‌ها، طراحی‌ها و تجربه‌های کاری‌مان را با شما به اشتراک می‌گذاریم.':
+    'We are Maral and Nafiseh. Here, we share a collection of our projects, designs, and professional experiences.',
+  'دیدن نمونه‌کارها': 'View Portfolio',
+  'شروع همکاری': 'Start a Project',
 
-  const initialLanguage =
-    savedLanguage && supported.includes(savedLanguage)
-      ? savedLanguage
-      : supported.includes(browserLanguage)
-        ? browserLanguage
-        : 'fa';
+  'میز کار خلاقانه': 'Creative Workspace',
+  '✧ طراحی با جزئیات': '✧ Design with Attention to Detail',
+  'از ایده تا اجرا': 'From Concept to Execution',
+  'دو نگاه، یک هدف': 'Two Perspectives, One Goal',
+  'مارال و نفیسه': 'Maral & Nafiseh',
+  'همکاری تیمی': 'Teamwork',
 
-  function setLanguage(language) {
-    document.documentElement.lang = language;
-    document.documentElement.dir =
-      rtlLanguages.includes(language) ? 'rtl' : 'ltr';
+  'با اشتیاق می‌سازیم، با دقت ارائه می‌کنیم.':
+    'We create with passion and present with precision.',
+  'این فضا روایت مسیر حرفه‌ای مارال صالحی و نفیسه آزادی است؛ مجموعه‌ای از کارها، مهارت‌ها و تجربه‌هایی که با عشق و توجه به جزئیات شکل گرفته‌اند. این متن از پنل مدیریت قابل ویرایش است.':
+    'This space tells the professional story of Maral Salehi and Nafiseh Azadi. It brings together projects, skills, and experiences shaped with passion and attention to detail. This text can be edited from the admin panel.',
+  'همراه خلاق': 'Creative Partners',
+  'ایده‌های تازه': 'Fresh Ideas',
 
-    selector.value = language;
-    localStorage.setItem('siteLanguage', language);
+  'توانمندی‌ها': 'Our Expertise',
+  'چه کارهایی انجام می‌دهیم؟': 'What Do We Do?',
+  'خدمات و زمینه‌های کاری ما در یک نگاه': 'An overview of our services and areas of expertise',
+  'طراحی وب‌سایت': 'Website Design',
+  'طراحی تجربه‌های دیجیتال زیبا، کاربردی و سازگار با موبایل.':
+    'Creating beautiful, functional, and mobile-friendly digital experiences.',
+  'طراحی و اجرا': 'Design & Development',
+  'تبدیل ایده‌ها به خروجی‌های دقیق و قابل ارائه.':
+    'Turning ideas into polished, presentation-ready results.',
+  'پروژه‌های خلاقانه': 'Creative Projects',
+  'ارائه نمونه‌کارها، دموها و تجربه‌های متنوع.':
+    'Showcasing portfolios, demos, and diverse creative experiences.',
 
-    window.currentSiteLanguage = language;
+  'آرشیو کارها': 'Our Work',
+  'نمونه‌کارهای ما': 'Our Portfolio',
+  'پروژه‌های منتشرشده را بر اساس نوع یا صاحب اثر مرور کنید.':
+    'Explore published projects by category or creator.',
+  'همه': 'All',
+  'مارال': 'Maral',
+  'نفیسه': 'Nafiseh',
+  'وب‌سایت': 'Website',
+  'پروژه / HTML': 'Project / HTML',
+  'دمو': 'Demo',
+  'گواهی': 'Certificate',
+  'Other': 'Other',
+  'خدمات مبل فروشی': 'Furniture Store Services',
+  'سایت دف زنی': 'Daf Music Website',
+  'خدمات زیبایی': 'Beauty Services',
+  'سایت یادگیری زبان انگلیسی': 'English Learning Website',
+  'باز کردن / دریافت دمو ↗': 'Open / View Demo ↗',
+  'مشاهده اثر ↗': 'View Project ↗',
 
-    document.dispatchEvent(
-      new CustomEvent('siteLanguageChanged', {
-        detail: { language }
-      })
-    );
+  'تیم ما': 'Our Team',
+  'دو مسیر، یک آرشیو مشترک': 'Two Journeys, One Shared Portfolio',
+  'مارال صالحی': 'Maral Salehi',
+  'طراح و سازنده تجربه‌های دیجیتال': 'Digital Experience Designer & Creator',
+  'نفیسه آزادی': 'Nafiseh Azadi',
+  'طراح و همراه پروژه‌های خلاقانه': 'Designer & Creative Project Collaborator',
+
+  'در تماس باشیم': 'Stay in Touch',
+  'ارتباط با ما': 'Contact Us',
+  'برای همکاری، پیشنهاد یا پرسش، خوشحال می‌شویم از شما بشنویم.':
+    'We would love to hear from you about collaborations, suggestions, or questions.',
+  'راه‌های ارتباطی': 'Contact Information',
+  'از راه‌های زیر با ما در ارتباط باشید.':
+    'You can reach us through the following channels.',
+  'ایمیل': 'Email',
+  'ایمیل ثبت نشده': 'Email not provided',
+  'تلفن': 'Phone',
+  'اینستاگرام': 'Instagram',
+  'ثبت نشده': 'Not provided',
+  'برای ما پیام بفرستید': 'Send Us a Message',
+  'نام شما': 'Your Name',
+  'ایمیل یا راه تماس': 'Email or Contact Information',
+  'پیام شما': 'Your Message',
+  'ارسال پیام': 'Send Message',
+  'با زدن دکمه، برنامه ایمیل دستگاه شما برای ارسال پیام باز می‌شود.':
+    'Clicking the button will open your device’s email application to send your message.',
+  'ساخته‌شده با عشق و خلاقیت · مارال صالحی و نفیسه آزادی':
+    'Made with love and creativity · Maral Salehi & Nafiseh Azadi'
+},
+
+   
+ar: {
+  'م‌نمارال و نفیسهاستودیو خلاق': 'استوديو مارال و نفيسة الإبداعي',
+  'درباره ما': 'من نحن',
+  'خدمات': 'خدماتنا',
+  'نمونه‌کارها': 'أعمالنا',
+  'ارتباط با ما': 'اتصل بنا',
+  '✦ خلاقیت، جزئیات و تجربه': '✦ الإبداع والتفاصيل والخبرة',
+  'ایده‌ها را به تجربه‌های زیبا تبدیل می‌کنیم.': 'نحوّل الأفكار إلى تجارب جميلة.',
+  'دیدن نمونه‌کارها': 'عرض الأعمال',
+  'شروع همکاری': 'ابدأ التعاون',
+  'با اشتیاق می‌سازیم، با دقت ارائه می‌کنیم.': 'نبدع بشغف ونقدّم أعمالنا بدقة.',
+  'توانمندی‌ها': 'مهاراتنا',
+  'چه کارهایی انجام می‌دهیم؟': 'ماذا نقدم؟',
+  'طراحی وب‌سایت': 'تصميم المواقع',
+  'طراحی و اجرا': 'التصميم والتنفيذ',
+  'پروژه‌های خلاقانه': 'مشاريع إبداعية',
+  'آرشیو کارها': 'أرشيف الأعمال',
+  'نمونه‌کارهای ما': 'أعمالنا',
+  'تیم ما': 'فريقنا',
+  'دو مسیر، یک آرشیو مشترک': 'مساران وأرشيف مشترك',
+  'مارال صالحی': 'مارال صالحي',
+  'نفیسه آزادی': 'نفيسة آزادي',
+  'در تماس باشیم': 'لنبقَ على تواصل',
+  'راه‌های ارتباطی': 'طرق التواصل',
+  'ایمیل': 'البريد الإلكتروني',
+  'تلفن': 'الهاتف',
+  'اینستاگرام': 'إنستغرام',
+  'برای ما پیام بفرستید': 'أرسل لنا رسالة',
+  'نام شما': 'اسمك',
+  'ایمیل یا راه تماس': 'البريد الإلكتروني أو وسيلة التواصل',
+  'پیام شما': 'رسالتك',
+  'ارسال پیام': 'إرسال الرسالة',
+  'همه': 'الكل',
+  'مارال': 'مارال',
+  'نفیسه': 'نفيسة',
+  'وب‌سایت': 'موقع إلكتروني',
+  'دمو': 'عرض تجريبي',
+  'گواهی': 'شهادة',
+  'مشاهده اثر ↗': 'عرض المشروع ↗',
+  'باز کردن / دریافت دمو ↗': 'فتح / عرض النسخة التجريبية ↗'
+},
+
+tr: {
+  'درباره ما': 'Hakkımızda',
+  'خدمات': 'Hizmetler',
+  'نمونه‌کارها': 'Portfolyo',
+  'ارتباط با ما': 'İletişim',
+  '✦ خلاقیت، جزئیات و تجربه': '✦ Yaratıcılık, Detay ve Deneyim',
+  'ایده‌ها را به تجربه‌های زیبا تبدیل می‌کنیم.': 'Fikirleri güzel deneyimlere dönüştürüyoruz.',
+  'دیدن نمونه‌کارها': 'Portfolyoyu Gör',
+  'شروع همکاری': 'Birlikte Çalışalım',
+  'با اشتیاق می‌سازیم، با دقت ارائه می‌کنیم.': 'Tutkuyla üretiyor, özenle sunuyoruz.',
+  'توانمندی‌ها': 'Uzmanlık Alanlarımız',
+  'چه کارهایی انجام می‌دهیم؟': 'Neler Yapıyoruz?',
+  'طراحی وب‌سایت': 'Web Sitesi Tasarımı',
+  'طراحی و اجرا': 'Tasarım ve Uygulama',
+  'پروژه‌های خلاقانه': 'Yaratıcı Projeler',
+  'آرشیو کارها': 'Çalışmalarımız',
+  'نمونه‌کارهای ما': 'Portfolyomuz',
+  'تیم ما': 'Ekibimiz',
+  'دو مسیر، یک آرشیو مشترک': 'İki Yol, Ortak Bir Portfolyo',
+  'مارال صالحی': 'Maral Salehi',
+  'نفیسه آزادی': 'Nafiseh Azadi',
+  'در تماس باشیم': 'İletişimde Kalalım',
+  'راه‌های ارتباطی': 'İletişim Bilgileri',
+  'ایمیل': 'E-posta',
+  'تلفن': 'Telefon',
+  'اینستاگرام': 'Instagram',
+  'برای ما پیام بفرستید': 'Bize Mesaj Gönderin',
+  'نام شما': 'Adınız',
+  'ایمیل یا راه تماس': 'E-posta veya İletişim Bilgisi',
+  'پیام شما': 'Mesajınız',
+  'ارسال پیام': 'Mesaj Gönder',
+  'همه': 'Tümü',
+  'مارال': 'Maral',
+  'نفیسه': 'Nafiseh',
+  'وب‌سایت': 'Web Sitesi',
+  'دمو': 'Demo',
+  'گواهی': 'Sertifika',
+  'مشاهده اثر ↗': 'Projeyi Gör ↗',
+  'باز کردن / دریافت دمو ↗': 'Demoyu Aç / Gör ↗'
+},
+
+az: {
+  'درباره ما': 'Haqqımızda',
+  'خدمات': 'Xidmətlər',
+  'نمونه‌کارها': 'Portfolio',
+  'ارتباط با ما': 'Əlaqə',
+  '✦ خلاقیت، جزئیات و تجربه': '✦ Yaradıcılıq, Detal və Təcrübə',
+  'ایده‌ها را به تجربه‌های زیبا تبدیل می‌کنیم.': 'İdeyaları gözəl təcrübələrə çeviririk.',
+  'دیدن نمونه‌کارها': 'Portfoliaya bax',
+  'شروع همکاری': 'Əməkdaşlığa başla',
+  'با اشتیاق می‌سازیم، با دقت ارائه می‌کنیم.': 'Həvəslə yaradır, dəqiqliklə təqdim edirik.',
+  'توانمندی‌ها': 'Bacarıqlarımız',
+  'چه کارهایی انجام می‌دهیم؟': 'Nə edirik?',
+  'طراحی وب‌سایت': 'Veb-sayt dizaynı',
+  'طراحی و اجرا': 'Dizayn və icra',
+  'پروژه‌های خلاقانه': 'Yaradıcı layihələr',
+  'آرشیو کارها': 'İşlərimiz',
+  'نمونه‌کارهای ما': 'Portfolio',
+  'تیم ما': 'Komandamız',
+  'دو مسیر، یک آرشیو مشترک': 'İki yol, bir ortaq portfolio',
+  'مارال صالحی': 'Maral Salehi',
+  'نفیسه آزادی': 'Nafiseh Azadi',
+  'در تماس باشیم': 'Əlaqədə qalaq',
+  'راه‌های ارتباطی': 'Əlaqə vasitələri',
+  'ایمیل': 'E-poçt',
+  'تلفن': 'Telefon',
+  'اینستاگرام': 'Instagram',
+  'برای ما پیام بفرستید': 'Bizə mesaj göndərin',
+  'نام شما': 'Adınız',
+  'ایمیل یا راه تماس': 'E-poçt və ya əlaqə vasitəsi',
+  'پیام شما': 'Mesajınız',
+  'ارسال پیام': 'Mesaj göndər',
+  'همه': 'Hamısı',
+  'مارال': 'Maral',
+  'نفیسه': 'Nafiseh',
+  'وب‌سایت': 'Veb-sayt',
+  'دمو': 'Demo',
+  'گواهی': 'Sertifikat',
+  'مشاهده اثر ↗': 'Layihəyə bax ↗',
+  'باز کردن / دریافت دمو ↗': 'Demoya bax ↗'
+},
+
+ru: {
+  'درباره ما': 'О нас',
+  'خدمات': 'Услуги',
+  'نمونه‌کارها': 'Портфолио',
+  'ارتباط با ما': 'Контакты',
+  '✦ خلاقیت، جزئیات و تجربه': '✦ Творчество, детали и опыт',
+  'ایده‌ها را به تجربه‌های زیبا تبدیل می‌کنیم.': 'Мы превращаем идеи в прекрасный опыт.',
+  'دیدن نمونه‌کارها': 'Смотреть портфолио',
+  'شروع همکاری': 'Начать сотрудничество',
+  'با اشتیاق می‌سازیم، با دقت ارائه می‌کنیم.': 'Создаём с увлечением, представляем с точностью.',
+  'توانمندی‌ها': 'Наши навыки',
+  'چه کارهایی انجام می‌دهیم؟': 'Чем мы занимаемся?',
+  'طراحی وب‌سایت': 'Веб-дизайн',
+  'طراحی و اجرا': 'Дизайн и реализация',
+  'پروژه‌های خلاقانه': 'Творческие проекты',
+  'آرشیو کارها': 'Наши работы',
+  'نمونه‌کارهای ما': 'Наше портфолио',
+  'تیم ما': 'Наша команда',
+  'دو مسیر، یک آرشیو مشترک': 'Два пути, одно общее портфолио',
+  'مارال صالحی': 'Марал Салехи',
+  'نفیسه آزادی': 'Нафисе Азади',
+  'در تماس باشیم': 'Оставайтесь на связи',
+  'راه‌های ارتباطی': 'Контактная информация',
+  'ایمیل': 'Электронная почта',
+  'تلفن': 'Телефон',
+  'اینستاگرام': 'Instagram',
+  'برای ما پیام بفرستید': 'Напишите нам',
+  'نام شما': 'Ваше имя',
+  'ایمیل یا راه تماس': 'Электронная почта или контакт',
+  'پیام شما': 'Ваше сообщение',
+  'ارسال پیام': 'Отправить сообщение',
+  'همه': 'Все',
+  'مارال': 'Марал',
+  'نفیسه': 'Нафисе',
+  'وب‌سایت': 'Веб-сайт',
+  'دمو': 'Демо',
+  'گواهی': 'Сертификат',
+  'مشاهده اثر ↗': 'Посмотреть проект ↗',
+  'باز کردن / دریافت دمو ↗': 'Открыть демо ↗'
+},
+
+fr: {
+  'درباره ما': 'À propos',
+  'خدمات': 'Services',
+  'نمونه‌کارها': 'Portfolio',
+  'ارتباط با ما': 'Contact',
+  '✦ خلاقیت، جزئیات و تجربه': '✦ Créativité, détails et expérience',
+  'ایده‌ها را به تجربه‌های زیبا تبدیل می‌کنیم.': 'Nous transformons les idées en belles expériences.',
+  'دیدن نمونه‌کارها': 'Voir le portfolio',
+  'شروع همکاری': 'Démarrer un projet',
+  'با اشتیاق می‌سازیم، با دقت ارائه می‌کنیم.': 'Nous créons avec passion et présentons avec précision.',
+  'توانمندی‌ها': 'Nos compétences',
+  'چه کارهایی انجام می‌دهیم؟': 'Que faisons-nous ?',
+  'طراحی وب‌سایت': 'Conception de sites web',
+  'طراحی و اجرا': 'Conception et réalisation',
+  'پروژه‌های خلاقانه': 'Projets créatifs',
+  'آرشیو کارها': 'Nos réalisations',
+  'نمونه‌کارهای ما': 'Notre portfolio',
+  'تیم ما': 'Notre équipe',
+  'دو مسیر، یک آرشیو مشترک': 'Deux parcours, un portfolio commun',
+  'مارال صالحی': 'Maral Salehi',
+  'نفیسه آزادی': 'Nafiseh Azadi',
+  'در تماس باشیم': 'Restons en contact',
+  'راه‌های ارتباطی': 'Coordonnées',
+  'ایمیل': 'E-mail',
+  'تلفن': 'Téléphone',
+  'اینستاگرام': 'Instagram',
+  'برای ما پیام بفرستید': 'Envoyez-nous un message',
+  'نام شما': 'Votre nom',
+  'ایمیل یا راه تماس': 'E-mail ou moyen de contact',
+  'پیام شما': 'Votre message',
+  'ارسال پیام': 'Envoyer le message',
+  'همه': 'Tout',
+  'مارال': 'Maral',
+  'نفیسه': 'Nafiseh',
+  'وب‌سایت': 'Site web',
+  'دمو': 'Démo',
+  'گواهی': 'Certificat',
+  'مشاهده اثر ↗': 'Voir le projet ↗',
+  'باز کردن / دریافت دمو ↗': 'Ouvrir la démo ↗'
+},
+
+de: {
+  'درباره ما': 'Über uns',
+  'خدمات': 'Leistungen',
+  'نمونه‌کارها': 'Portfolio',
+  'ارتباط با ما': 'Kontakt',
+  '✦ خلاقیت، جزئیات و تجربه': '✦ Kreativität, Details und Erfahrung',
+  'ایده‌ها را به تجربه‌های زیبا تبدیل می‌کنیم.': 'Wir verwandeln Ideen in schöne Erlebnisse.',
+  'دیدن نمونه‌کارها': 'Portfolio ansehen',
+  'شروع همکاری': 'Zusammenarbeit starten',
+  'با اشتیاق می‌سازیم، با دقت ارائه می‌کنیم.': 'Wir gestalten mit Leidenschaft und präsentieren mit Präzision.',
+  'توانمندی‌ها': 'Unsere Kompetenzen',
+  'چه کارهایی انجام می‌دهیم؟': 'Was machen wir?',
+  'طراحی وب‌سایت': 'Webdesign',
+  'طراحی و اجرا': 'Design und Umsetzung',
+  'پروژه‌های خلاقانه': 'Kreative Projekte',
+  'آرشیو کارها': 'Unsere Arbeiten',
+  'نمونه‌کارهای ما': 'Unser Portfolio',
+  'تیم ما': 'Unser Team',
+  'دو مسیر، یک آرشیو مشترک': 'Zwei Wege, ein gemeinsames Portfolio',
+  'مارال صالحی': 'Maral Salehi',
+  'نفیسه آزادی': 'Nafiseh Azadi',
+  'در تماس باشیم': 'In Kontakt bleiben',
+  'راه‌های ارتباطی': 'Kontaktinformationen',
+  'ایمیل': 'E-Mail',
+  'تلفن': 'Telefon',
+  'اینستاگرام': 'Instagram',
+  'برای ما پیام بفرستید': 'Schreiben Sie uns',
+  'نام شما': 'Ihr Name',
+  'ایمیل یا راه تماس': 'E-Mail oder Kontaktmöglichkeit',
+  'پیام شما': 'Ihre Nachricht',
+  'ارسال پیام': 'Nachricht senden',
+  'همه': 'Alle',
+  'مارال': 'Maral',
+  'نفیسه': 'Nafiseh',
+  'وب‌سایت': 'Website',
+  'دمو': 'Demo',
+  'گواهی': 'Zertifikat',
+  'مشاهده اثر ↗': 'Projekt ansehen ↗',
+  'باز کردن / دریافت دمو ↗': 'Demo öffnen ↗'
+}
+
+
+es: {
+  'درباره ما': 'Sobre nosotros',
+  'خدمات': 'Servicios',
+  'نمونه‌کارها': 'Portafolio',
+  'ارتباط با ما': 'Contacto',
+  '✦ خلاقیت، جزئیات و تجربه': '✦ Creatividad, detalles y experiencia',
+  'ایده‌ها را به تجربه‌های زیبا تبدیل می‌کنیم.': 'Convertimos ideas en experiencias hermosas.',
+  'دیدن نمونه‌کارها': 'Ver portafolio',
+  'شروع همکاری': 'Comenzar un proyecto',
+  'با اشتیاق می‌سازیم، با دقت ارائه می‌کنیم.': 'Creamos con pasión y presentamos con precisión.',
+  'توانمندی‌ها': 'Nuestras habilidades',
+  'چه کارهایی انجام می‌دهیم؟': '¿Qué hacemos?',
+  'طراحی وب‌سایت': 'Diseño web',
+  'طراحی و اجرا': 'Diseño y desarrollo',
+  'پروژه‌های خلاقانه': 'Proyectos creativos',
+  'آرشیو کارها': 'Nuestros trabajos',
+  'نمونه‌کارهای ما': 'Nuestro portafolio',
+  'تیم ما': 'Nuestro equipo',
+  'دو مسیر، یک آرشیو مشترک': 'Dos caminos, un portafolio compartido',
+  'مارال صالحی': 'Maral Salehi',
+  'نفیسه آزادی': 'Nafiseh Azadi',
+  'در تماس باشیم': 'Sigamos en contacto',
+  'راه‌های ارتباطی': 'Información de contacto',
+  'ایمیل': 'Correo electrónico',
+  'تلفن': 'Teléfono',
+  'اینستاگرام': 'Instagram',
+  'برای ما پیام بفرستید': 'Envíanos un mensaje',
+  'نام شما': 'Tu nombre',
+  'ایمیل یا راه تماس': 'Correo electrónico o contacto',
+  'پیام شما': 'Tu mensaje',
+  'ارسال پیام': 'Enviar mensaje',
+  'همه': 'Todos',
+  'مارال': 'Maral',
+  'نفیسه': 'Nafiseh',
+  'وب‌سایت': 'Sitio web',
+  'دمو': 'Demostración',
+  'گواهی': 'Certificado',
+  'مشاهده اثر ↗': 'Ver proyecto ↗',
+  'باز کردن / دریافت دمو ↗': 'Abrir / ver demostración ↗'
+},
+
+it: {
+  'درباره ما': 'Chi siamo',
+  'خدمات': 'Servizi',
+  'نمونه‌کارها': 'Portfolio',
+  'ارتباط با ما': 'Contatti',
+  '✦ خلاقیت، جزئیات و تجربه': '✦ Creatività, dettagli ed esperienza',
+  'ایده‌ها را به تجربه‌های زیبا تبدیل می‌کنیم.': 'Trasformiamo le idee in esperienze straordinarie.',
+  'دیدن نمونه‌کارها': 'Guarda il portfolio',
+  'شروع همکاری': 'Inizia una collaborazione',
+  'با اشتیاق می‌سازیم، با دقت ارائه می‌کنیم.': 'Creiamo con passione e presentiamo con precisione.',
+  'توانمندی‌ها': 'Le nostre competenze',
+  'چه کارهایی انجام می‌دهیم؟': 'Cosa facciamo?',
+  'طراحی وب‌سایت': 'Web design',
+  'طراحی و اجرا': 'Progettazione e realizzazione',
+  'پروژه‌های خلاقانه': 'Progetti creativi',
+  'آرشیو کارها': 'I nostri lavori',
+  'نمونه‌کارهای ما': 'Il nostro portfolio',
+  'تیم ما': 'Il nostro team',
+  'دو مسیر، یک آرشیو مشترک': 'Due percorsi, un portfolio condiviso',
+  'مارال صالحی': 'Maral Salehi',
+  'نفیسه آزادی': 'Nafiseh Azadi',
+  'در تماس باشیم': 'Restiamo in contatto',
+  'راه‌های ارتباطی': 'Informazioni di contatto',
+  'ایمیل': 'Email',
+  'تلفن': 'Telefono',
+  'اینستاگرام': 'Instagram',
+  'برای ما پیام بفرستید': 'Inviaci un messaggio',
+  'نام شما': 'Il tuo nome',
+  'ایمیل یا راه تماس': 'Email o contatto',
+  'پیام شما': 'Il tuo messaggio',
+  'ارسال پیام': 'Invia messaggio',
+  'همه': 'Tutti',
+  'مارال': 'Maral',
+  'نفیسه': 'Nafiseh',
+  'وب‌سایت': 'Sito web',
+  'دمو': 'Demo',
+  'گواهی': 'Certificato',
+  'مشاهده اثر ↗': 'Visualizza progetto ↗',
+  'باز کردن / دریافت دمو ↗': 'Apri / visualizza demo ↗'
+},
+
+pt: {
+  'درباره ما': 'Sobre nós',
+  'خدمات': 'Serviços',
+  'نمونه‌کارها': 'Portfólio',
+  'ارتباط با ما': 'Contato',
+  '✦ خلاقیت، جزئیات و تجربه': '✦ Criatividade, detalhes e experiência',
+  'ایده‌ها را به تجربه‌های زیبا تبدیل می‌کنیم.': 'Transformamos ideias em experiências bonitas.',
+  'دیدن نمونه‌کارها': 'Ver portfólio',
+  'شروع همکاری': 'Iniciar colaboração',
+  'با اشتیاق می‌سازیم، با دقت ارائه می‌کنیم.': 'Criamos com paixão e apresentamos com precisão.',
+  'توانمندی‌ها': 'Nossas habilidades',
+  'چه کارهایی انجام می‌دهیم؟': 'O que fazemos?',
+  'طراحی وب‌سایت': 'Design de sites',
+  'طراحی و اجرا': 'Design e desenvolvimento',
+  'پروژه‌های خلاقانه': 'Projetos criativos',
+  'آرشیو کارها': 'Nossos trabalhos',
+  'نمونه‌کارهای ما': 'Nosso portfólio',
+  'تیم ما': 'Nossa equipe',
+  'دو مسیر، یک آرشیو مشترک': 'Dois caminhos, um portfólio compartilhado',
+  'مارال صالحی': 'Maral Salehi',
+  'نفیسه آزادی': 'Nafiseh Azadi',
+  'در تماس باشیم': 'Vamos manter contato',
+  'راه‌های ارتباطی': 'Informações de contato',
+  'ایمیل': 'E-mail',
+  'تلفن': 'Telefone',
+  'اینستاگرام': 'Instagram',
+  'برای ما پیام بفرستید': 'Envie uma mensagem',
+  'نام شما': 'Seu nome',
+  'ایمیل یا راه تماس': 'E-mail ou contato',
+  'پیام شما': 'Sua mensagem',
+  'ارسال پیام': 'Enviar mensagem',
+  'همه': 'Todos',
+  'مارال': 'Maral',
+  'نفیسه': 'Nafiseh',
+  'وب‌سایت': 'Site',
+  'دمو': 'Demonstração',
+  'گواهی': 'Certificado',
+  'مشاهده اثر ↗': 'Ver projeto ↗',
+  'باز کردن / دریافت دمو ↗': 'Abrir / ver demonstração ↗'
+},
+
+nl: {
+  'درباره ما': 'Over ons',
+  'خدمات': 'Diensten',
+  'نمونه‌کارها': 'Portfolio',
+  'ارتباط با ما': 'Contact',
+  '✦ خلاقیت، جزئیات و تجربه': '✦ Creativiteit, details en ervaring',
+  'ایده‌ها را به تجربه‌های زیبا تبدیل می‌کنیم.': 'Wij maken van ideeën mooie ervaringen.',
+  'دیدن نمونه‌کارها': 'Bekijk portfolio',
+  'شروع همکاری': 'Start een samenwerking',
+  'با اشتیاق می‌سازیم، با دقت ارائه می‌کنیم.': 'We creëren met passie en presenteren met precisie.',
+  'توانمندی‌ها': 'Onze vaardigheden',
+  'چه کارهایی انجام می‌دهیم؟': 'Wat doen we?',
+  'طراحی وب‌سایت': 'Websiteontwerp',
+  'طراحی و اجرا': 'Ontwerp en uitvoering',
+  'پروژه‌های خلاقانه': 'Creatieve projecten',
+  'آرشیو کارها': 'Ons werk',
+  'نمونه‌کارهای ما': 'Ons portfolio',
+  'تیم ما': 'Ons team',
+  'دو مسیر، یک آرشیو مشترک': 'Twee routes, één gedeeld portfolio',
+  'مارال صالحی': 'Maral Salehi',
+  'نفیسه آزادی': 'Nafiseh Azadi',
+  'در تماس باشیم': 'Blijf in contact',
+  'راه‌های ارتباطی': 'Contactgegevens',
+  'ایمیل': 'E-mail',
+  'تلفن': 'Telefoon',
+  'اینستاگرام': 'Instagram',
+  'برای ما پیام بفرستید': 'Stuur ons een bericht',
+  'نام شما': 'Uw naam',
+  'ایمیل یا راه تماس': 'E-mail of contactgegevens',
+  'پیام شما': 'Uw bericht',
+  'ارسال پیام': 'Bericht versturen',
+  'همه': 'Alles',
+  'مارال': 'Maral',
+  'نفیسه': 'Nafiseh',
+  'وب‌سایت': 'Website',
+  'دمو': 'Demo',
+  'گواهی': 'Certificaat',
+  'مشاهده اثر ↗': 'Bekijk project ↗',
+  'باز کردن / دریافت دمو ↗': 'Demo openen / bekijken ↗'
+},
+
+zh: {
+  'درباره ما': '关于我们',
+  'خدمات': '服务',
+  'نمونه‌کارها': '作品集',
+  'ارتباط با ما': '联系我们',
+  '✦ خلاقیت، جزئیات و تجربه': '✦ 创意、细节与经验',
+  'ایده‌ها را به تجربه‌های زیبا تبدیل می‌کنیم.': '我们将创意转化为美好的体验。',
+  'دیدن نمونه‌کارها': '查看作品集',
+  'شروع همکاری': '开始合作',
+  'با اشتیاق می‌سازیم، با دقت ارائه می‌کنیم.': '我们用热情创作，用细致呈现。',
+  'توانمندی‌ها': '我们的能力',
+  'چه کارهایی انجام می‌دهیم؟': '我们做什么？',
+  'طراحی وب‌سایت': '网站设计',
+  'طراحی و اجرا': '设计与实施',
+  'پروژه‌های خلاقانه': '创意项目',
+  'آرشیو کارها': '作品档案',
+  'نمونه‌کارهای ما': '我们的作品集',
+  'تیم ما': '我们的团队',
+  'دو مسیر، یک آرشیو مشترک': '两段旅程，一个共同作品集',
+  'مارال صالحی': 'Maral Salehi',
+  'نفیسه آزادی': 'Nafiseh Azadi',
+  'در تماس باشیم': '保持联系',
+  'راه‌های ارتباطی': '联系方式',
+  'ایمیل': '电子邮件',
+  'تلفن': '电话',
+  'اینستاگرام': 'Instagram',
+  'برای ما پیام بفرستید': '给我们留言',
+  'نام شما': '您的姓名',
+  'ایمیل یا راه تماس': '电子邮件或联系方式',
+  'پیام شما': '您的留言',
+  'ارسال پیام': '发送消息',
+  'همه': '全部',
+  'مارال': 'Maral',
+  'نفیسه': 'Nafiseh',
+  'وب‌سایت': '网站',
+  'دمو': '演示',
+  'گواهی': '证书',
+  'مشاهده اثر ↗': '查看项目 ↗',
+  'باز کردن / دریافت دمو ↗': '打开 / 查看演示 ↗'
+},
+
+ja: {
+  'درباره ما': '私たちについて',
+  'خدمات': 'サービス',
+  'نمونه‌کارها': 'ポートフォリオ',
+  'ارتباط با ما': 'お問い合わせ',
+  '✦ خلاقیت، جزئیات و تجربه': '✦ 創造性、細部、経験',
+  'ایده‌ها را به تجربه‌های زیبا تبدیل می‌کنیم.': 'アイデアを美しい体験へと変えます。',
+  'دیدن نمونه‌کارها': '作品を見る',
+  'شروع همکاری': 'プロジェクトを始める',
+  'با اشتیاق می‌سازیم، با دقت ارائه می‌کنیم.': '情熱を込めて制作し、丁寧にお届けします。',
+  'توانمندی‌ها': '私たちのスキル',
+  'چه کارهایی انجام می‌دهیم؟': '私たちにできること',
+  'طراحی وب‌سایت': 'ウェブサイトデザイン',
+  'طراحی و اجرا': 'デザインと制作',
+  'پروژه‌های خلاقانه': 'クリエイティブプロジェクト',
+  'آرشیو کارها': '制作実績',
+  'نمونه‌کارهای ما': '私たちのポートフォリオ',
+  'تیم ما': 'チーム',
+  'دو مسیر، یک آرشیو مشترک': '二つの道、一つのポートフォリオ',
+  'مارال صالحی': 'Maral Salehi',
+  'نفیسه آزادی': 'Nafiseh Azadi',
+  'در تماس باشیم': 'お問い合わせ',
+  'راه‌های ارتباطی': '連絡先',
+  'ایمیل': 'メール',
+  'تلفن': '電話',
+  'اینستاگرام': 'Instagram',
+  'برای ما پیام بفرستید': 'メッセージを送る',
+  'نام شما': 'お名前',
+  'ایمیل یا راه تماس': 'メールまたは連絡先',
+  'پیام شما': 'メッセージ',
+  'ارسال پیام': 'メッセージを送信',
+  'همه': 'すべて',
+  'مارال': 'Maral',
+  'نفیسه': 'Nafiseh',
+  'وب‌سایت': 'ウェブサイト',
+  'دمو': 'デモ',
+  'گواهی': '証明書',
+  'مشاهده اثر ↗': 'プロジェクトを見る ↗',
+  'باز کردن / دریافت دمو ↗': 'デモを開く ↗'
+}
+
+    
+ko: {
+  'درباره ما': '회사 소개',
+  'خدمات': '서비스',
+  'نمونه‌کارها': '포트폴리오',
+  'ارتباط با ما': '문의하기',
+  '✦ خلاقیت، جزئیات و تجربه': '✦ 창의성, 디테일과 경험',
+  'ایده‌ها را به تجربه‌های زیبا تبدیل می‌کنیم.': '아이디어를 아름다운 경험으로 만듭니다.',
+  'دیدن نمونه‌کارها': '포트폴리오 보기',
+  'شروع همکاری': '프로젝트 시작하기',
+  'با اشتیاق می‌سازیم، با دقت ارائه می‌کنیم.': '열정으로 만들고 세심하게 선보입니다.',
+  'توانمندی‌ها': '전문 분야',
+  'چه کارهایی انجام می‌دهیم؟': '우리는 무엇을 하나요?',
+  'طراحی وب‌سایت': '웹사이트 디자인',
+  'طراحی و اجرا': '디자인 및 제작',
+  'پروژه‌های خلاقانه': '창의적인 프로젝트',
+  'آرشیو کارها': '작업 아카이브',
+  'نمونه‌کارهای ما': '우리의 포트폴리오',
+  'تیم ما': '우리 팀',
+  'دو مسیر، یک آرشیو مشترک': '두 개의 여정, 하나의 포트폴리오',
+  'مارال صالحی': 'Maral Salehi',
+  'نفیسه آزادی': 'Nafiseh Azadi',
+  'در تماس باشیم': '연락을 이어가요',
+  'راه‌های ارتباطی': '연락처',
+  'ایمیل': '이메일',
+  'تلفن': '전화',
+  'اینستاگرام': '인스타그램',
+  'برای ما پیام بفرستید': '메시지를 보내주세요',
+  'نام شما': '이름',
+  'ایمیل یا راه تماس': '이메일 또는 연락처',
+  'پیام شما': '메시지',
+  'ارسال پیام': '메시지 보내기',
+  'همه': '전체',
+  'مارال': 'Maral',
+  'نفیسه': 'Nafiseh',
+  'وب‌سایت': '웹사이트',
+  'دمو': '데모',
+  'گواهی': '인증서',
+  'مشاهده اثر ↗': '프로젝트 보기 ↗',
+  'باز کردن / دریافت دمو ↗': '데모 열기 ↗'
+},
+
+hi: {
+  'درباره ما': 'हमारे बारे में',
+  'خدمات': 'सेवाएँ',
+  'نمونه‌کارها': 'पोर्टफोलियो',
+  'ارتباط با ما': 'संपर्क करें',
+  '✦ خلاقیت، جزئیات و تجربه': '✦ रचनात्मकता, विवरण और अनुभव',
+  'ایده‌ها را به تجربه‌های زیبا تبدیل می‌کنیم.': 'हम विचारों को सुंदर अनुभवों में बदलते हैं।',
+  'دیدن نمونه‌کارها': 'पोर्टफोलियो देखें',
+  'شروع همکاری': 'सहयोग शुरू करें',
+  'با اشتیاق می‌سازیم، با دقت ارائه می‌کنیم.': 'हम जुनून से बनाते हैं और सावधानी से प्रस्तुत करते हैं।',
+  'توانمندی‌ها': 'हमारी क्षमताएँ',
+  'چه کارهایی انجام می‌دهیم؟': 'हम क्या करते हैं?',
+  'طراحی وب‌سایت': 'वेबसाइट डिज़ाइन',
+  'طراحی و اجرا': 'डिज़ाइन और कार्यान्वयन',
+  'پروژه‌های خلاقانه': 'रचनात्मक परियोजनाएँ',
+  'آرشیو کارها': 'हमारे काम',
+  'نمونه‌کارهای ما': 'हमारा पोर्टफोलियो',
+  'تیم ما': 'हमारी टीम',
+  'دو مسیر، یک آرشیو مشترک': 'दो रास्ते, एक साझा पोर्टफोलियो',
+  'مارال صالحی': 'Maral Salehi',
+  'نفیسه آزادی': 'Nafiseh Azadi',
+  'در تماس باشیم': 'संपर्क में रहें',
+  'راه‌های ارتباطی': 'संपर्क जानकारी',
+  'ایمیل': 'ईमेल',
+  'تلفن': 'फ़ोन',
+  'اینستاگرام': 'इंस्टाग्राम',
+  'برای ما پیام بفرستید': 'हमें संदेश भेजें',
+  'نام شما': 'आपका नाम',
+  'ایمیل یا راه تماس': 'ईमेल या संपर्क जानकारी',
+  'پیام شما': 'आपका संदेश',
+  'ارسال پیام': 'संदेश भेजें',
+  'همه': 'सभी',
+  'مارال': 'Maral',
+  'نفیسه': 'Nafiseh',
+  'وب‌سایت': 'वेबसाइट',
+  'دمو': 'डेमो',
+  'گواهی': 'प्रमाणपत्र',
+  'مشاهده اثر ↗': 'प्रोजेक्ट देखें ↗',
+  'باز کردن / دریافت دمو ↗': 'डेमो खोलें ↗'
+},
+
+ur: {
+  'درباره ما': 'ہمارے بارے میں',
+  'خدمات': 'خدمات',
+  'نمونه‌کارها': 'پورٹ فولیو',
+  'ارتباط با ما': 'رابطہ',
+  '✦ خلاقیت، جزئیات و تجربه': '✦ تخلیقی صلاحیت، تفصیل اور تجربہ',
+  'ایده‌ها را به تجربه‌های زیبا تبدیل می‌کنیم.': 'ہم خیالات کو خوبصورت تجربات میں بدلتے ہیں۔',
+  'دیدن نمونه‌کارها': 'پورٹ فولیو دیکھیں',
+  'شروع همکاری': 'تعاون شروع کریں',
+  'با اشتیاق می‌سازیم، با دقت ارائه می‌کنیم.': 'ہم جذبے سے تخلیق کرتے ہیں اور باریکی سے پیش کرتے ہیں۔',
+  'توانمندی‌ها': 'ہماری مہارتیں',
+  'چه کارهایی انجام می‌دهیم؟': 'ہم کیا کرتے ہیں؟',
+  'طراحی وب‌سایت': 'ویب سائٹ ڈیزائن',
+  'طراحی و اجرا': 'ڈیزائن اور تکمیل',
+  'پروژه‌های خلاقانه': 'تخلیقی منصوبے',
+  'آرشیو کارها': 'ہمارے کام',
+  'نمونه‌کارهای ما': 'ہمارا پورٹ فولیو',
+  'تیم ما': 'ہماری ٹیم',
+  'دو مسیر، یک آرشیو مشترک': 'دو سفر، ایک مشترکہ پورٹ فولیو',
+  'مارال صالحی': 'مارال صالحی',
+  'نفیسه آزادی': 'نفیسہ آزادی',
+  'در تماس باشیم': 'رابطے میں رہیں',
+  'راه‌های ارتباطی': 'رابطے کی معلومات',
+  'ایمیل': 'ای میل',
+  'تلفن': 'فون',
+  'اینستاگرام': 'انسٹاگرام',
+  'برای ما پیام بفرستید': 'ہمیں پیغام بھیجیں',
+  'نام شما': 'آپ کا نام',
+  'ایمیل یا راه تماس': 'ای میل یا رابطے کی معلومات',
+  'پیام شما': 'آپ کا پیغام',
+  'ارسال پیام': 'پیغام بھیجیں',
+  'همه': 'سب',
+  'مارال': 'مارال',
+  'نفیسه': 'نفیسہ',
+  'وب‌سایت': 'ویب سائٹ',
+  'دمو': 'ڈیمو',
+  'گواهی': 'سرٹیفکیٹ',
+  'مشاهده اثر ↗': 'منصوبہ دیکھیں ↗',
+  'باز کردن / دریافت دمو ↗': 'ڈیمو کھولیں ↗'
+},
+
+id: {
+  'درباره ما': 'Tentang Kami',
+  'خدمات': 'Layanan',
+  'نمونه‌کارها': 'Portofolio',
+  'ارتباط با ما': 'Kontak',
+  '✦ خلاقیت، جزئیات و تجربه': '✦ Kreativitas, Detail, dan Pengalaman',
+  'ایده‌ها را به تجربه‌های زیبا تبدیل می‌کنیم.': 'Kami mengubah ide menjadi pengalaman yang indah.',
+  'دیدن نمونه‌کارها': 'Lihat Portofolio',
+  'شروع همکاری': 'Mulai Kolaborasi',
+  'با اشتیاق می‌سازیم، با دقت ارائه می‌کنیم.': 'Kami berkarya dengan semangat dan menyajikannya dengan cermat.',
+  'توانمندی‌ها': 'Keahlian Kami',
+  'چه کارهایی انجام می‌دهیم؟': 'Apa yang Kami Kerjakan?',
+  'طراحی وب‌سایت': 'Desain Situs Web',
+  'طراحی و اجرا': 'Desain dan Pelaksanaan',
+  'پروژه‌های خلاقانه': 'Proyek Kreatif',
+  'آرشیو کارها': 'Arsip Karya',
+  'نمونه‌کارهای ما': 'Portofolio Kami',
+  'تیم ما': 'Tim Kami',
+  'دو مسیر، یک آرشیو مشترک': 'Dua Perjalanan, Satu Portofolio Bersama',
+  'مارال صالحی': 'Maral Salehi',
+  'نفیسه آزادی': 'Nafiseh Azadi',
+  'در تماس باشیم': 'Tetap Terhubung',
+  'راه‌های ارتباطی': 'Informasi Kontak',
+  'ایمیل': 'Email',
+  'تلفن': 'Telepon',
+  'اینستاگرام': 'Instagram',
+  'برای ما پیام بفرستید': 'Kirim Pesan kepada Kami',
+  'نام شما': 'Nama Anda',
+  'ایمیل یا راه تماس': 'Email atau Informasi Kontak',
+  'پیام شما': 'Pesan Anda',
+  'ارسال پیام': 'Kirim Pesan',
+  'همه': 'Semua',
+  'مارال': 'Maral',
+  'نفیسه': 'Nafiseh',
+  'وب‌سایت': 'Situs Web',
+  'دمو': 'Demo',
+  'گواهی': 'Sertifikat',
+  'مشاهده اثر ↗': 'Lihat Proyek ↗',
+  'باز کردن / دریافت دمو ↗': 'Buka / Lihat Demo ↗'
+},
+
+bn: {
+  'درباره ما': 'আমাদের সম্পর্কে',
+  'خدمات': 'সেবাসমূহ',
+  'نمونه‌کارها': 'পোর্টফোলিও',
+  'ارتباط با ما': 'যোগাযোগ',
+  '✦ خلاقیت، جزئیات و تجربه': '✦ সৃজনশীলতা, বিস্তারিত ও অভিজ্ঞতা',
+  'ایده‌ها را به تجربه‌های زیبا تبدیل می‌کنیم.': 'আমরা ধারণাগুলোকে সুন্দর অভিজ্ঞতায় রূপান্তর করি।',
+  'دیدن نمونه‌کارها': 'পোর্টফোলিও দেখুন',
+  'شروع همکاری': 'সহযোগিতা শুরু করুন',
+  'با اشتیاق می‌سازیم، با دقت ارائه می‌کنیم.': 'আমরা আগ্রহ নিয়ে তৈরি করি এবং যত্নসহকারে উপস্থাপন করি।',
+  'توانمندی‌ها': 'আমাদের দক্ষতা',
+  'چه کارهایی انجام می‌دهیم؟': 'আমরা কী করি?',
+  'طراحی وب‌سایت': 'ওয়েবসাইট ডিজাইন',
+  'طراحی و اجرا': 'ডিজাইন ও বাস্তবায়ন',
+  'پروژه‌های خلاقانه': 'সৃজনশীল প্রকল্প',
+  'آرشیو کارها': 'আমাদের কাজ',
+  'نمونه‌کارهای ما': 'আমাদের পোর্টফোলিও',
+  'تیم ما': 'আমাদের দল',
+  'دو مسیر، یک آرشیو مشترک': 'দুটি পথ, একটি যৌথ পোর্টফোলিও',
+  'مارال صالحی': 'Maral Salehi',
+  'نفیسه آزادی': 'Nafiseh Azadi',
+  'در تماس باشیم': 'যোগাযোগ রাখুন',
+  'راه‌های ارتباطی': 'যোগাযোগের তথ্য',
+  'ایمیل': 'ইমেইল',
+  'تلفن': 'ফোন',
+  'اینستاگرام': 'ইনস্টাগ্রাম',
+  'برای ما پیام بفرستید': 'আমাদের বার্তা পাঠান',
+  'نام شما': 'আপনার নাম',
+  'ایمیل یا راه تماس': 'ইমেইল বা যোগাযোগের তথ্য',
+  'پیام شما': 'আপনার বার্তা',
+  'ارسال پیام': 'বার্তা পাঠান',
+  'همه': 'সব',
+  'مارال': 'Maral',
+  'نفیسه': 'Nafiseh',
+  'وب‌سایت': 'ওয়েবসাইট',
+  'دمو': 'ডেমো',
+  'گواهی': 'সনদপত্র',
+  'مشاهده اثر ↗': 'প্রকল্প দেখুন ↗',
+  'باز کردن / دریافت دمو ↗': 'ডেমো খুলুন ↗'
+},
+
+pl: {
+  'درباره ما': 'O nas',
+  'خدمات': 'Usługi',
+  'نمونه‌کارها': 'Portfolio',
+  'ارتباط با ما': 'Kontakt',
+  '✦ خلاقیت، جزئیات و تجربه': '✦ Kreatywność, szczegóły i doświadczenie',
+  'ایده‌ها را به تجربه‌های زیبا تبدیل می‌کنیم.': 'Zmieniamy pomysły w piękne doświadczenia.',
+  'دیدن نمونه‌کارها': 'Zobacz portfolio',
+  'شروع همکاری': 'Rozpocznij współpracę',
+  'با اشتیاق می‌سازیم، با دقت ارائه می‌کنیم.': 'Tworzymy z pasją i prezentujemy z dbałością o szczegóły.',
+  'توانمندی‌ها': 'Nasze umiejętności',
+  'چه کارهایی انجام می‌دهیم؟': 'Czym się zajmujemy?',
+  'طراحی وب‌سایت': 'Projektowanie stron internetowych',
+  'طراحی و اجرا': 'Projektowanie i realizacja',
+  'پروژه‌های خلاقانه': 'Projekty kreatywne',
+  'آرشیو کارها': 'Nasze prace',
+  'نمونه‌کارهای ما': 'Nasze portfolio',
+  'تیم ما': 'Nasz zespół',
+  'دو مسیر، یک آرشیو مشترک': 'Dwie drogi, jedno wspólne portfolio',
+  'مارال صالحی': 'Maral Salehi',
+  'نفیسه آزادی': 'Nafiseh Azadi',
+  'در تماس باشیم': 'Pozostańmy w kontakcie',
+  'راه‌های ارتباطی': 'Dane kontaktowe',
+  'ایمیل': 'E-mail',
+  'تلفن': 'Telefon',
+  'اینستاگرام': 'Instagram',
+  'برای ما پیام بفرستید': 'Wyślij nam wiadomość',
+  'نام شما': 'Twoje imię',
+  'ایمیل یا راه تماس': 'E-mail lub dane kontaktowe',
+  'پیام شما': 'Twoja wiadomość',
+  'ارسال پیام': 'Wyślij wiadomość',
+  'همه': 'Wszystkie',
+  'مارال': 'Maral',
+  'نفیسه': 'Nafiseh',
+  'وب‌سایت': 'Strona internetowa',
+  'دمو': 'Demo',
+  'گواهی': 'Certyfikat',
+  'مشاهده اثر ↗': 'Zobacz projekt ↗',
+  'باز کردن / دریافت دمو ↗': 'Otwórz / zobacz demo ↗'
+}
+};
+
+  // زبان‌هایی که فعلاً ترجمه اختصاصی ندارند، متن فارسی را نمایش می‌دهند.
+  const originalTexts = new Map();
+
+  function detectLanguage() {
+    const saved = localStorage.getItem('siteLanguage');
+    if (saved && languages[saved]) return saved;
+
+    const browser = (navigator.language || 'fa').slice(0, 2).toLowerCase();
+    return languages[browser] ? browser : 'fa';
   }
 
-selector.addEventListener('change', function () {
-    setLanguage(this.value);
-    location.reload();
-});
-  setLanguage(initialLanguage);
+  function translatePage(lang) {
+    const dictionary = translations[lang] || {};
+    const rtl = languages[lang]?.dir === 'rtl';
+
+    document.documentElement.lang = lang;
+    document.documentElement.dir = rtl ? 'rtl' : 'ltr';
+
+    document.querySelectorAll('body *').forEach(element => {
+      if (['SCRIPT', 'STYLE', 'NOSCRIPT', 'OPTION'].includes(element.tagName)) return;
+
+      element.childNodes.forEach(node => {
+        if (node.nodeType !== Node.TEXT_NODE) return;
+
+        if (!originalTexts.has(node)) {
+          originalTexts.set(node, node.nodeValue);
+        }
+
+        const original = originalTexts.get(node);
+        const key = original.trim();
+
+        if (!key) return;
+
+        if (lang === 'fa') {
+          node.nodeValue = original;
+        } else if (dictionary[key]) {
+          const start = original.indexOf(key);
+          node.nodeValue = original.slice(0, start) + dictionary[key] + original.slice(start + key.length);
+        }
+      });
+    });
+
+    document.querySelectorAll('input, textarea').forEach(element => {
+      if (!element.dataset.originalPlaceholder) {
+        element.dataset.originalPlaceholder = element.placeholder || '';
+      }
+      const original = element.dataset.originalPlaceholder;
+      element.placeholder = lang === 'fa' ? original : (dictionary[original] || original);
+    });
+  }
+
+  const initialLanguage = detectLanguage();
+
+  if (selector) {
+    selector.value = initialLanguage;
+
+    selector.addEventListener('change', function () {
+      const lang = languages[this.value] ? this.value : 'fa';
+      localStorage.setItem('siteLanguage', lang);
+      translatePage(lang);
+    });
+  }
+
+  translatePage(initialLanguage);
+
+  // برای متن‌هایی که بعداً از پایگاه داده یا بخش‌های دیگر اضافه می‌شوند
+  const observer = new MutationObserver(() => {
+    const lang = localStorage.getItem('siteLanguage') || initialLanguage;
+    translatePage(lang);
+  });
+
+  observer.observe(document.body, {
+    childList: true,
+    subtree: true
+  });
+
 })();
 </script>
+
   
 <script>
 const siteTranslations = {
