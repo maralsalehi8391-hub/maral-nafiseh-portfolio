@@ -388,13 +388,27 @@ body {
 }
 
 /* پایان سیستم یکپارچه رنگ */
+</style>
 
+<style>
+#languageSwitcher {
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  z-index: 9999;
+  padding: 9px 12px;
+  border: 1px solid #d8c6e9;
+  border-radius: 12px;
+  background: white;
+  color: #68458b;
+  font: inherit;
+  box-shadow: 0 3px 12px #0001;
+}
 
 </style>
 </head>
 <body>
 
-</div>
 <header class="nav"><div class="wrap navin">
 <a class="brand" href="#"><span class="logo">م‌ن</span><span>مارال و نفیسه<small style="display:block;font-size:10px;color:#8a7e9c;font-weight:500">استودیو خلاق</small></span></a>
 <nav class="links"><a href="#about">درباره ما</a><a href="#services">خدمات</a><a href="#works">نمونه‌کارها</a><a href="#contact">ارتباط با ما</a></nav>
@@ -505,4 +519,240 @@ async function loadPublic(){
 $('messageForm').addEventListener('submit',e=>{e.preventDefault();const to=settings.email;if(!to)return alert('هنوز ایمیل تماس ثبت نشده است.');const subject=encodeURIComponent('پیام از سایت - '+$('senderName').value);const body=encodeURIComponent('نام: '+$('senderName').value+'\nراه تماس: '+$('senderReply').value+'\n\nپیام:\n'+$('senderMessage').value);location.href=`mailto:${encodeURIComponent(to)}?subject=${subject}&body=${body}`});
 loadPublic();
 </script>
-</body></html>
+<select id="languageSwitcher" aria-label="انتخاب زبان">
+  <option value="fa">فارسی</option>
+  <option value="en">English</option>
+  <option value="ar">العربية</option>
+  <option value="tr">Türkçe</option>
+  <option value="az">Azərbaycanca</option>
+  <option value="ru">Русский</option>
+  <option value="fr">Français</option>
+  <option value="de">Deutsch</option>
+  <option value="es">Español</option>
+  <option value="it">Italiano</option>
+  <option value="pt">Português</option>
+  <option value="nl">Nederlands</option>
+  <option value="zh">中文</option>
+  <option value="ja">日本語</option>
+  <option value="ko">한국어</option>
+  <option value="hi">हिन्दी</option>
+  <option value="ur">اردو</option>
+  <option value="id">Indonesia</option>
+  <option value="bn">বাংলা</option>
+  <option value="pl">Polski</option>
+</select>
+
+<script>
+(function () {
+  const selector = document.getElementById('languageSwitcher');
+  const rtlLanguages = ['fa', 'ar', 'ur'];
+
+  const savedLanguage = localStorage.getItem('siteLanguage');
+  const browserLanguage =
+    (navigator.language || 'fa').split('-')[0];
+
+  const supported = Array.from(selector.options)
+    .map(option => option.value);
+
+  const initialLanguage =
+    savedLanguage && supported.includes(savedLanguage)
+      ? savedLanguage
+      : supported.includes(browserLanguage)
+        ? browserLanguage
+        : 'fa';
+
+  function setLanguage(language) {
+    document.documentElement.lang = language;
+    document.documentElement.dir =
+      rtlLanguages.includes(language) ? 'rtl' : 'ltr';
+
+    selector.value = language;
+    localStorage.setItem('siteLanguage', language);
+
+    window.currentSiteLanguage = language;
+
+    document.dispatchEvent(
+      new CustomEvent('siteLanguageChanged', {
+        detail: { language }
+      })
+    );
+  }
+
+  selector.addEventListener('change', function () {
+    setLanguage(this.value);
+  });
+
+  setLanguage(initialLanguage);
+})();
+</script>
+  
+<script>
+const siteTranslations = {
+  en: {
+    "خانه":"Home", "درباره ما":"About Us", "خدمات":"Services",
+    "نمونه‌کارها":"Portfolio", "تیم":"Team", "تماس با ما":"Contact Us",
+    "مشاهده نمونه‌کارها":"View Portfolio", "ارسال پیام":"Send Message",
+    "همه":"All", "ارسال":"Submit"
+  },
+  ar: {
+    "خانه":"الرئيسية", "درباره ما":"من نحن", "خدمات":"الخدمات",
+    "نمونه‌کارها":"أعمالنا", "تیم":"الفريق", "تماس با ما":"اتصل بنا",
+    "مشاهده نمونه‌کارها":"عرض الأعمال", "ارسال پیام":"إرسال رسالة",
+    "همه":"الكل", "ارسال":"إرسال"
+  },
+  tr: {
+    "خانه":"Ana Sayfa", "درباره ما":"Hakkımızda", "خدمات":"Hizmetler",
+    "نمونه‌کارها":"Portfolyo", "تیم":"Ekip", "تماس با ما":"İletişim",
+    "مشاهده نمونه‌کارها":"Portfolyoyu Gör", "ارسال پیام":"Mesaj Gönder",
+    "همه":"Tümü", "ارسال":"Gönder"
+  },
+  az: {
+    "خانه":"Ana səhifə", "درباره ما":"Haqqımızda", "خدمات":"Xidmətlər",
+    "نمونه‌کارها":"İşlərimiz", "تیم":"Komanda", "تماس با ما":"Əlaqə",
+    "مشاهده نمونه‌کارها":"İşlərə bax", "ارسال پیام":"Mesaj göndər",
+    "همه":"Hamısı", "ارسال":"Göndər"
+  },
+  ru: {
+    "خانه":"Главная", "درباره ما":"О нас", "خدمات":"Услуги",
+    "نمونه‌کارها":"Портфолио", "تیم":"Команда", "تماس با ما":"Контакты",
+    "مشاهده نمونه‌کارها":"Смотреть работы", "ارسال پیام":"Отправить сообщение",
+    "همه":"Все", "ارسال":"Отправить"
+  },
+  fr: {
+    "خانه":"Accueil", "درباره ما":"À propos", "خدمات":"Services",
+    "نمونه‌کارها":"Portfolio", "تیم":"Équipe", "تماس با ما":"Contact",
+    "مشاهده نمونه‌کارها":"Voir le portfolio", "ارسال پیام":"Envoyer un message",
+    "همه":"Tout", "ارسال":"Envoyer"
+  },
+  de: {
+    "خانه":"Startseite", "درباره ما":"Über uns", "خدمات":"Leistungen",
+    "نمونه‌کارها":"Portfolio", "تیم":"Team", "تماس با ما":"Kontakt",
+    "مشاهده نمونه‌کارها":"Portfolio ansehen", "ارسال پیام":"Nachricht senden",
+    "همه":"Alle", "ارسال":"Senden"
+  },
+  es: {
+    "خانه":"Inicio", "درباره ما":"Sobre nosotros", "خدمات":"Servicios",
+    "نمونه‌کارها":"Portafolio", "تیم":"Equipo", "تماس با ما":"Contacto",
+    "مشاهده نمونه‌کارها":"Ver portafolio", "ارسال پیام":"Enviar mensaje",
+    "همه":"Todos", "ارسال":"Enviar"
+  },
+  it: {
+    "خانه":"Home", "درباره ما":"Chi siamo", "خدمات":"Servizi",
+    "نمونه‌کارها":"Portfolio", "تیم":"Team", "تماس با ما":"Contatti",
+    "مشاهده نمونه‌کارها":"Vedi portfolio", "ارسال پیام":"Invia messaggio",
+    "همه":"Tutti", "ارسال":"Invia"
+  },
+  pt: {
+    "خانه":"Início", "درباره ما":"Sobre nós", "خدمات":"Serviços",
+    "نمونه‌کارها":"Portfólio", "تیم":"Equipe", "تماس با ما":"Contato",
+    "مشاهده نمونه‌کارها":"Ver portfólio", "ارسال پیام":"Enviar mensagem",
+    "همه":"Todos", "ارسال":"Enviar"
+  },
+  nl: {
+    "خانه":"Home", "درباره ما":"Over ons", "خدمات":"Diensten",
+    "نمونه‌کارها":"Portfolio", "تیم":"Team", "تماس با ما":"Contact",
+    "مشاهده نمونه‌کارها":"Bekijk portfolio", "ارسال پیام":"Bericht sturen",
+    "همه":"Alle", "ارسال":"Verzenden"
+  },
+  zh: {
+    "خانه":"首页", "درباره ما":"关于我们", "خدمات":"服务",
+    "نمونه‌کارها":"作品集", "تیم":"团队", "تماس با ما":"联系我们",
+    "مشاهده نمونه‌کارها":"查看作品", "ارسال پیام":"发送消息",
+    "همه":"全部", "ارسال":"发送"
+  },
+  ja: {
+    "خانه":"ホーム", "درباره ما":"私たちについて", "خدمات":"サービス",
+    "نمونه‌کارها":"ポートフォリオ", "تیم":"チーム", "تماس با ما":"お問い合わせ",
+    "مشاهده نمونه‌کارها":"作品を見る", "ارسال پیام":"メッセージを送信",
+    "همه":"すべて", "ارسال":"送信"
+  },
+  ko: {
+    "خانه":"홈", "درباره ما":"소개", "خدمات":"서비스",
+    "نمونه‌کارها":"포트폴리오", "تیم":"팀", "تماس با ما":"문의하기",
+    "مشاهده نمونه‌کارها":"작품 보기", "ارسال پیام":"메시지 보내기",
+    "همه":"전체", "ارسال":"보내기"
+  },
+  hi: {
+    "خانه":"होम", "درباره ما":"हमारे बारे में", "خدمات":"सेवाएँ",
+    "نمونه‌کارها":"पोर्टफोलियो", "تیم":"टीम", "تماس با ما":"संपर्क करें",
+    "مشاهده نمونه‌کارها":"काम देखें", "ارسال پیام":"संदेश भेजें",
+    "همه":"सभी", "ارسال":"भेजें"
+  },
+  ur: {
+    "خانه":"صفحۂ اول", "درباره ما":"ہمارے بارے میں", "خدمات":"خدمات",
+    "نمونه‌کارها":"پورٹ فولیو", "تیم":"ٹیم", "تماس با ما":"رابطہ",
+    "مشاهده نمونه‌کارها":"کام دیکھیں", "ارسال پیام":"پیغام بھیجیں",
+    "همه":"سب", "ارسال":"بھیجیں"
+  },
+  id: {
+    "خانه":"Beranda", "درباره ما":"Tentang Kami", "خدمات":"Layanan",
+    "نمونه‌کارها":"Portofolio", "تیم":"Tim", "تماس با ما":"Kontak",
+    "مشاهده نمونه‌کارها":"Lihat Portofolio", "ارسال پیام":"Kirim Pesan",
+    "همه":"Semua", "ارسال":"Kirim"
+  },
+  bn: {
+    "خانه":"হোম", "درباره ما":"আমাদের সম্পর্কে", "خدمات":"সেবা",
+    "نمونه‌کارها":"পোর্টফোলিও", "تیم":"দল", "تماس با ما":"যোগাযোগ",
+    "مشاهده نمونه‌کارها":"কাজ দেখুন", "ارسال پیام":"বার্তা পাঠান",
+    "همه":"সব", "ارسال":"পাঠান"
+  },
+  pl: {
+    "خانه":"Strona główna", "درباره ما":"O nas", "خدمات":"Usługi",
+    "نمونه‌کارها":"Portfolio", "تیم":"Zespół", "تماس با ما":"Kontakt",
+    "مشاهده نمونه‌کارها":"Zobacz portfolio", "ارسال پیام":"Wyślij wiadomość",
+    "همه":"Wszystkie", "ارسال":"Wyślij"
+  }
+};
+
+function applySiteLanguage(lang) {
+  const rtl = ["fa", "ar", "ur"].includes(lang);
+  document.documentElement.lang = lang;
+  document.documentElement.dir = rtl ? "rtl" : "ltr";
+
+  if (lang === "fa") {
+    location.reload();
+    return;
+  }
+
+  const dictionary = siteTranslations[lang];
+  if (!dictionary) return;
+
+  const walker = document.createTreeWalker(
+    document.body,
+    NodeFilter.SHOW_TEXT
+  );
+
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+
+  nodes.forEach(node => {
+    const original = node.textContent.trim();
+    if (dictionary[original]) {
+      node.textContent = node.textContent.replace(
+        original,
+        dictionary[original]
+      );
+    }
+  });
+
+  localStorage.setItem("siteLanguage", lang);
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const selector = document.getElementById("languageSwitcher");
+  if (!selector) return;
+
+  selector.addEventListener("change", () => {
+    applySiteLanguage(selector.value);
+  });
+
+  const saved = localStorage.getItem("siteLanguage");
+  if (saved && saved !== "fa") {
+    selector.value = saved;
+    applySiteLanguage(saved);
+  }
+});
+</script>
+
+</body>
+</html>
